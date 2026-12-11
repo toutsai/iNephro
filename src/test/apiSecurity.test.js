@@ -13,13 +13,15 @@ const responsesMock = vi.hoisted(() => ({
   status: 'completed',
   error: null,
   hang: false,
+  lastParams: null,
 }));
 
 vi.mock('openai', () => ({
   default: vi.fn(function OpenAI() {
     return {
       responses: {
-        create: vi.fn((_params, options = {}) => new Promise((resolve, reject) => {
+        create: vi.fn((params, options = {}) => new Promise((resolve, reject) => {
+          responsesMock.lastParams = params;
           const abort = () => reject(new Error('Request was aborted.'));
           if (options.signal?.aborted) {
             abort();
@@ -65,6 +67,7 @@ afterEach(() => {
   responsesMock.status = 'completed';
   responsesMock.error = null;
   responsesMock.hang = false;
+  responsesMock.lastParams = null;
 });
 
 describe('chat API safety guards', () => {
@@ -238,6 +241,50 @@ describe('chat API smoke coverage', () => {
     expect(body.confidence).toBe('high');
     expect(body.sources).toHaveLength(1);
     expect(response.headers.get('Server-Timing')).toContain('total_ms');
+  });
+
+  it('returns 503 when the Responses API reports a non-completed status', async () => {
+    vi.stubEnv('OPENAI_API_KEY', 'sk-test');
+    vi.stubEnv('VECTOR_STORE_ID', 'vs_test');
+    responsesMock.status = 'failed';
+
+    const response = await postChat('腎臟病可以吃楊桃嗎？');
+    const body = await response.json();
+
+    expect(response.status).toBe(503);
+    expect(body.error).toBe('Knowledge base unavailable');
+    expect(body.reply).toContain('知識庫服務暫時無法回覆');
+  });
+
+  it('returns medium confidence without the knowledge-base prefix when there are no citations', async () => {
+    vi.stubEnv('OPENAI_API_KEY', 'sk-test');
+    vi.stubEnv('VECTOR_STORE_ID', 'vs_test');
+    responsesMock.annotations = [];
+
+    const response = await postChat('腎臟病飲食要注意什麼調味料？');
+    const body = await response.json();
+
+    expect(response.status).toBe(200);
+    expect(body.confidence).toBe('medium');
+    expect(body.sources).toHaveLength(0);
+    expect(body.reply).toBe('這是知識庫測試回覆。');
+    expect(body.reply).not.toContain('✓');
+  });
+
+  it('sends model, instructions and the vector store to the Responses API', async () => {
+    vi.stubEnv('OPENAI_API_KEY', 'sk-test');
+    vi.stubEnv('VECTOR_STORE_ID', 'vs_test');
+
+    const response = await postChat('腎臟病患者的水分攝取建議？');
+
+    expect(response.status).toBe(200);
+    const params = responsesMock.lastParams;
+    expect(params.model).toBe('gpt-4o-mini');
+    expect(typeof params.instructions).toBe('string');
+    expect(params.instructions.length).toBeGreaterThan(0);
+    expect(params.tools).toHaveLength(1);
+    expect(params.tools[0].type).toBe('file_search');
+    expect(params.tools[0].vector_store_ids).toEqual(['vs_test']);
   });
 
   it('keeps red-flag questions on the safety path', async () => {

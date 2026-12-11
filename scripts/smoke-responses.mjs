@@ -2,10 +2,13 @@
 // scripts/smoke-responses.mjs - Responses API 遷移煙霧測試（獨立腳本，不經 Edge runtime）
 //
 // 用法（需要真實 key，請勿在 CI 跑）：
-//   OPENAI_API_KEY=sk-... VECTOR_STORE_ID=vs_... node scripts/smoke-responses.mjs
+//   OPENAI_API_KEY=sk-... VECTOR_STORE_ID=vs_... node scripts/smoke-responses.mjs "問題"
+//   （無參數時用預設問題「腎臟病患者可以吃香蕉嗎？」）
 //
 // 重現 api/chat.js 的 callResponsesAPI 呼叫（同 model、同 instructions、
 // file_search 掛 VECTOR_STORE_ID），問一題後印出回覆前 200 字、引用數量與耗時。
+//
+// 注意：紅旗攔截在 handler 層（api/chat.js），由單元測試覆蓋，本腳本不測。
 
 import OpenAI from 'openai';
 import { INSTRUCTIONS } from '../api/_shared/instructions.js';
@@ -23,7 +26,7 @@ if (!vectorStoreId || !vectorStoreId.startsWith('vs_')) {
 }
 
 const model = process.env.OPENAI_MODEL || 'gpt-4o-mini';
-const question = '腎臟病患者可以吃香蕉嗎？';
+const question = process.argv[2]?.trim() || '腎臟病患者可以吃香蕉嗎？';
 
 const client = new OpenAI({ apiKey });
 

@@ -240,6 +240,7 @@ async function callResponsesAPI(question, apiKey, vectorStoreId, log = () => {},
   const seenCitations = new Set();
   const sources = [];
   for (const annotation of textContent.annotations || []) {
+    if (annotation.type !== 'file_citation') continue;
     const key = `${annotation.file_id}:${annotation.index}`;
     if (seenCitations.has(key)) continue;
     seenCitations.add(key);

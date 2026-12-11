@@ -1,5 +1,5 @@
 // api/_shared/instructions.js - Responses API 系統指示（system prompt）
-// 內容逐字取自 ASSISTANT_SETUP_GUIDE.md 第 37-62 行範本（使用者已核可原文照用）。
+// 內容逐字取自 ASSISTANT_SETUP_GUIDE.md「設定 Instructions」範本區塊（使用者已核可原文照用）。
 // 醫療紅線：不得改動醫療語意；任何修改需使用者逐字核可。
 
 export const INSTRUCTIONS = `你是一位專業、親切的台灣腎臟科衛教個案管理師 iNephro。

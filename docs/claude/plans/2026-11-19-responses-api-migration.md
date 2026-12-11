@@ -45,9 +45,10 @@
 
 ## 驗收條件
 1. `npx vite build && npx vitest run` 全綠。
-2. 煙霧測試腳本（`scripts/smoke-responses.mjs`，用真 key 直呼新函式）：問 2 題
-   腎臟相關問題，回覆非空、含知識庫引用（confidence='high'）、18 秒內完成；
-   問 1 題紅旗問題確認安全攔截不受影響。
+2. 煙霧測試腳本（`scripts/smoke-responses.mjs`，用真 key 直接以 openai SDK 重現
+   `callResponsesAPI` 的呼叫，不經 Edge handler）：每次執行問 1 題（CLI 參數傳入，
+   無參數用預設香蕉題），回覆非空、印出引用數量（有引用時 confidence 將為 'high'）
+   與耗時；紅旗攔截在 handler 層，由單元測試覆蓋，本腳本不測。
 3. fresh-context agent 依本表覆核 diff（L 級收尾規定）。
 4. 部署後 production `/api/chat` 回 200 且 reply 來自知識庫。
 

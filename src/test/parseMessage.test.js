@@ -34,6 +34,16 @@ describe('parseMessage', () => {
     expect(result.content).toBe('重要內容更多');
   });
 
+  it('filters Responses API citation markers with † and a filename', () => {
+    const result = parseMessage('文字【4:2†透析衛教.pdf】結尾');
+    expect(result.content).toBe('文字結尾');
+  });
+
+  it('filters bracket Responses API citation markers with †', () => {
+    const result = parseMessage('文字[4:2†透析衛教.pdf]結尾');
+    expect(result.content).toBe('文字結尾');
+  });
+
   it('strips numbered prefixes from suggestions', () => {
     const result = parseMessage('回答/// 1. 問題一 | 2. 問題二 | 3. 問題三');
     expect(result.suggestions).toEqual(['問題一', '問題二', '問題三']);
