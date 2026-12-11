@@ -21,7 +21,8 @@ production vector store（`vs_69515da2e7708191bce1e96e76ddc22b`）。從此更�
     本地與 preview 部署直接跳過，preview 永遠不會動到 production 知識庫。
   - 同步失敗（網路/額度）**不擋 build**：印警告後繼續部署，網站照常用現有
     知識庫——知識庫更新失敗不應讓整個網站掛掉。
-  - 單檔上限 20MB、僅處理支援的副檔名（pdf/docx/doc/txt/md/pptx），其餘列警告跳過。
+  - 單檔上限 20MB、僅處理支援的副檔名（pdf/docx/doc/txt/md/pptx），其餘列警告跳過；
+    被跳過的檔案若遠端已有同步版本，保留不下架（不視為「本地已刪」）。
 
 ## 改動清單
 | # | 檔案 | 內容 |

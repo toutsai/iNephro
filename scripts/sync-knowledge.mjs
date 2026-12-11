@@ -23,8 +23,11 @@ export const SUPPORTED_EXTENSIONS = ['.pdf', '.docx', '.doc', '.txt', '.md', '.p
 export const MAX_FILE_BYTES = 20 * 1024 * 1024; // 20MB
 export const MANAGED_BY = 'repo-sync';
 
-// knowledge/ 內不屬於衛教內容、永不同步的檔案
-const EXCLUDED_NAMES = new Set(['README.md', '.gitkeep']);
+// knowledge/ 內不屬於衛教內容、永不同步的檔案（比對前 lowercase）
+const EXCLUDED_NAMES = new Set(['readme.md', '.gitkeep']);
+
+// 繁中檔名在 macOS（NFD）與 Linux/Windows（NFC）間編碼不同，所有檔名/path 比對前先正規化
+const nfc = (s) => (typeof s === 'string' ? s.normalize('NFC') : s);
 
 const KNOWLEDGE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'knowledge');
 
@@ -38,7 +41,7 @@ const KNOWLEDGE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '.
  * @param {number} size 位元組數
  */
 export function classifyLocalEntry(name, size) {
-  if (EXCLUDED_NAMES.has(name) || name.startsWith('.')) {
+  if (EXCLUDED_NAMES.has(name.toLowerCase()) || name.startsWith('.')) {
     return { ok: false, reason: 'excluded' };
   }
   const ext = path.extname(name).toLowerCase();
@@ -55,18 +58,22 @@ export function classifyLocalEntry(name, size) {
  * 計算同步計畫（純函式，不碰網路/檔案系統）。
  * @param {Array<{path: string, name: string, sha256: string}>} localFiles
  *   本地 knowledge/ 檔案（path 為相對路徑、name 為檔名）
- * @param {Array<{fileId: string, filename: string, attributes: object|null}>} remoteFiles
- *   vector store 現況
+ * @param {Array<{fileId: string, filename: string, attributes: object|null, status: string}>} remoteFiles
+ *   vector store 現況（status 為 ingestion 狀態；只有 'completed' 視為有效版本）
+ * @param {string[]} skippedPaths 本地存在但被跳過（不支援格式/超限）的相對路徑：
+ *   其對應的遠端 managed 版本保留、不下架
  * @returns {{
  *   uploads: Array<{path, name, sha256, reason: 'new'|'changed',
  *                   deleteAfterUpload: Array<{fileId, filename, kind}>}>,
  *   deletes: Array<{fileId, filename, reason}>,
  *   unchanged: string[],
  *   untouchedLegacy: Array<{fileId, filename}>,
+ *   warnings: string[],
  * }}
  */
-export function computeSyncPlan(localFiles, remoteFiles) {
+export function computeSyncPlan(localFiles, remoteFiles, skippedPaths = []) {
   const isEmptyAttrs = (a) => !a || Object.keys(a).length === 0;
+  const skipped = new Set(skippedPaths.map(nfc));
 
   const managed = [];
   const emptyLegacy = []; // attributes 空 → 唯一可因同檔名被取代的舊檔
@@ -80,53 +87,66 @@ export function computeSyncPlan(localFiles, remoteFiles) {
   const uploads = [];
   const deletes = [];
   const unchanged = [];
+  const warnings = [];
   const consumedLegacyIds = new Set();
   const matchedManagedIds = new Set();
+  const managedPath = (r) => nfc(r.attributes.path);
+  const isValid = (r) => r.status === 'completed'; // failed/cancelled/timeout 殘檔不算有效版本
 
   for (const local of localFiles) {
-    const sameName = emptyLegacy.filter((r) => r.filename === local.name);
-    const legacyDeletes = sameName.map((r) => ({
-      fileId: r.fileId,
-      filename: r.filename,
-      kind: 'legacy',
-    }));
+    const localPath = nfc(local.path);
+    const localName = nfc(local.name);
+    // 同 basename 多檔時，已被前一個 upload 認領的 legacy 不重複認領
+    const sameName = emptyLegacy.filter(
+      (r) => nfc(r.filename) === localName && !consumedLegacyIds.has(r.fileId),
+    );
 
-    const candidates = managed.filter((r) => r.attributes.path === local.path);
-    const current = candidates.find((r) => r.attributes.sha256 === local.sha256);
+    const candidates = managed.filter((r) => managedPath(r) === localPath);
+    const validCandidates = candidates.filter(isValid);
+    const invalidCandidates = candidates.filter((r) => !isValid(r));
 
-    if (candidates.length === 0) {
-      // 新檔
+    // ingestion 失敗的殘檔不是有效版本：直接清除（之後重新上傳）
+    for (const bad of invalidCandidates) {
+      matchedManagedIds.add(bad.fileId);
+      deletes.push({ fileId: bad.fileId, filename: bad.filename, reason: 'ingest-failed' });
+    }
+    // 有失敗殘檔表示前次同步異常 → 本輪保守：不動同名 legacy（它可能仍是唯一可檢索版本）
+    const canClaimLegacy = invalidCandidates.length === 0;
+    const legacyDeletes = canClaimLegacy
+      ? sameName.map((r) => ({ fileId: r.fileId, filename: r.filename, kind: 'legacy' }))
+      : [];
+    if (canClaimLegacy) sameName.forEach((r) => consumedLegacyIds.add(r.fileId));
+
+    const current = validCandidates.find((r) => r.attributes.sha256 === local.sha256);
+
+    if (validCandidates.length === 0) {
+      // 無有效版本 → 上傳
       uploads.push({ ...local, reason: 'new', deleteAfterUpload: legacyDeletes });
-      sameName.forEach((r) => consumedLegacyIds.add(r.fileId));
       continue;
     }
 
     if (current) {
-      // 內容未變：保留現版，其餘同 path 的 managed 視為殘留、清除
+      // 內容未變：保留現版，其餘同 path 的有效 managed 視為殘留、清除
       matchedManagedIds.add(current.fileId);
       unchanged.push(local.path);
-      for (const stale of candidates) {
+      for (const stale of validCandidates) {
         if (stale.fileId !== current.fileId) {
           matchedManagedIds.add(stale.fileId);
           deletes.push({ fileId: stale.fileId, filename: stale.filename, reason: 'stale-duplicate' });
         }
       }
       // 同檔名 legacy 若仍在（上次刪除失敗的殘留），一併清除以免重複檢索
-      for (const r of sameName) {
-        if (!consumedLegacyIds.has(r.fileId)) {
-          consumedLegacyIds.add(r.fileId);
-          deletes.push({ fileId: r.fileId, filename: r.filename, reason: 'legacy-superseded' });
-        }
+      for (const d of legacyDeletes) {
+        deletes.push({ fileId: d.fileId, filename: d.filename, reason: 'legacy-superseded' });
       }
       continue;
     }
 
     // 內容已變：上傳新版，成功後刪舊版 managed（＋同檔名 legacy）
-    const managedDeletes = candidates.map((r) => {
+    const managedDeletes = validCandidates.map((r) => {
       matchedManagedIds.add(r.fileId);
       return { fileId: r.fileId, filename: r.filename, kind: 'managed' };
     });
-    sameName.forEach((r) => consumedLegacyIds.add(r.fileId));
     uploads.push({
       ...local,
       reason: 'changed',
@@ -134,11 +154,14 @@ export function computeSyncPlan(localFiles, remoteFiles) {
     });
   }
 
-  // 本地已刪的 managed 檔 → 下架
+  // 本地已刪的 managed 檔 → 下架；本地其實存在、只是這輪被跳過者 → 保留並警告
   for (const r of managed) {
-    if (!matchedManagedIds.has(r.fileId)) {
-      deletes.push({ fileId: r.fileId, filename: r.filename, reason: 'removed-local' });
+    if (matchedManagedIds.has(r.fileId)) continue;
+    if (skipped.has(managedPath(r))) {
+      warnings.push(`本地檔 ${r.attributes.path} 被跳過（不支援格式/超過 20MB），遠端版本保留不下架`);
+      continue;
     }
+    deletes.push({ fileId: r.fileId, filename: r.filename, reason: 'removed-local' });
   }
 
   const untouchedLegacy = [
@@ -146,7 +169,7 @@ export function computeSyncPlan(localFiles, remoteFiles) {
     ...otherRemote,
   ].map((r) => ({ fileId: r.fileId, filename: r.filename }));
 
-  return { uploads, deletes, unchanged, untouchedLegacy };
+  return { uploads, deletes, unchanged, untouchedLegacy, warnings };
 }
 
 // ---------------------------------------------------------------------------
@@ -154,11 +177,12 @@ export function computeSyncPlan(localFiles, remoteFiles) {
 // ---------------------------------------------------------------------------
 
 function listLocalFiles(dir, warnings) {
-  if (!fs.existsSync(dir)) return [];
-  const out = [];
+  const files = [];
+  const skippedPaths = []; // 存在但被跳過的檔案：其遠端 managed 版本不得被當成「本地已刪」下架
+  if (!fs.existsSync(dir)) return { files, skippedPaths };
   const walk = (current, rel) => {
     for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
-      const relPath = rel ? `${rel}/${entry.name}` : entry.name;
+      const relPath = nfc(rel ? `${rel}/${entry.name}` : entry.name);
       if (entry.isDirectory()) {
         if (!entry.name.startsWith('.')) walk(path.join(current, entry.name), relPath);
         continue;
@@ -167,25 +191,37 @@ function listLocalFiles(dir, warnings) {
       const size = fs.statSync(absPath).size;
       const verdict = classifyLocalEntry(entry.name, size);
       if (!verdict.ok) {
+        skippedPaths.push(relPath);
         if (verdict.reason !== 'excluded') {
           warnings.push(`跳過 ${relPath}：${verdict.reason}`);
         }
         continue;
       }
       const sha256 = crypto.createHash('sha256').update(fs.readFileSync(absPath)).digest('hex');
-      out.push({ path: relPath, name: entry.name, sha256, size, absPath });
+      files.push({ path: relPath, name: nfc(entry.name), sha256, size, absPath });
     }
   };
   walk(dir, '');
-  return out.sort((a, b) => a.path.localeCompare(b.path));
+  files.sort((a, b) => a.path.localeCompare(b.path));
+  return { files, skippedPaths };
 }
 
-async function listRemoteFiles(client, vsId) {
+async function listRemoteFiles(client, vsId, warnings = []) {
   const out = [];
   // SDK 自動分頁（內部處理 has_more/after）
   for await (const vsFile of client.vectorStores.files.list(vsId, { limit: 100 })) {
     // vector store file 物件沒有檔名，需另查 files.retrieve
-    const fileObj = await client.files.retrieve(vsFile.id);
+    let fileObj;
+    try {
+      fileObj = await client.files.retrieve(vsFile.id);
+    } catch (err) {
+      if (err?.status === 404) {
+        // 剛刪除的檔案可能短暫殘留在 vector store 清單（eventual consistency）：略過即可
+        warnings.push(`遠端清單含 file 本體已刪除的殘留項 ${vsFile.id}，本輪略過`);
+        continue;
+      }
+      throw err;
+    }
     out.push({
       fileId: vsFile.id,
       filename: fileObj.filename,
@@ -219,8 +255,28 @@ async function deleteRemoteFile(client, vsId, fileId, warnings) {
   }
 }
 
+/** 回滾一個剛建立、尚未確認 ingestion 的檔案；失敗不丟例外、但一定印警告。 */
+async function rollbackUpload(client, vsId, fileId, warnings) {
+  try {
+    await client.vectorStores.files.delete(fileId, { vector_store_id: vsId });
+  } catch (err) {
+    if (err?.status !== 404) {
+      warnings.push(`回滾：將 ${fileId} 移出 vector store 失敗（殘檔下次同步會清除）：${err.message}`);
+    }
+  }
+  try {
+    await client.files.delete(fileId);
+  } catch (err) {
+    if (err?.status !== 404) {
+      warnings.push(`回滾：files.delete(${fileId}) 失敗（可能留下孤兒檔）：${err.message}`);
+    }
+  }
+}
+
 async function runList(client, vsId) {
-  const remote = await listRemoteFiles(client, vsId);
+  const warnings = [];
+  const remote = await listRemoteFiles(client, vsId, warnings);
+  for (const w of warnings) console.warn(`  警告：${w}`);
   const managed = remote.filter((r) => r.attributes?.managed_by === MANAGED_BY);
   const legacy = remote.filter((r) => r.attributes?.managed_by !== MANAGED_BY);
 
@@ -236,9 +292,10 @@ async function runList(client, vsId) {
 }
 
 async function runSync(client, vsId, warnings) {
-  const localFiles = listLocalFiles(KNOWLEDGE_DIR, warnings);
-  const remoteFiles = await listRemoteFiles(client, vsId);
-  const plan = computeSyncPlan(localFiles, remoteFiles);
+  const { files: localFiles, skippedPaths } = listLocalFiles(KNOWLEDGE_DIR, warnings);
+  const remoteFiles = await listRemoteFiles(client, vsId, warnings);
+  const plan = computeSyncPlan(localFiles, remoteFiles, skippedPaths);
+  warnings.push(...plan.warnings);
 
   console.log(
     `[sync-knowledge] 本地 ${localFiles.length} 檔、遠端 ${remoteFiles.length} 檔 → ` +
@@ -251,22 +308,26 @@ async function runSync(client, vsId, warnings) {
   let deleted = 0;
 
   for (const upload of plan.uploads) {
+    let createdFileId = null;
+    let ingested = false;
     try {
       console.log(`[sync-knowledge] 上傳 ${upload.path}（${upload.reason === 'new' ? '新增' : '內容更新'}）...`);
       const fileObj = await client.files.create({
         file: await toFile(fs.createReadStream(upload.absPath), upload.name),
         purpose: 'assistants',
       });
+      createdFileId = fileObj.id;
       await client.vectorStores.files.create(vsId, {
         file_id: fileObj.id,
         attributes: { path: upload.path, sha256: upload.sha256, managed_by: MANAGED_BY },
       });
       const status = await waitForIngestion(client, vsId, fileObj.id);
       if (status !== 'completed') {
-        warnings.push(`${upload.path} 上傳後 ingestion 狀態為 ${status}，已回滾新檔、保留舊版`);
-        await deleteRemoteFile(client, vsId, fileObj.id, warnings).catch(() => {});
+        warnings.push(`${upload.path} 上傳後 ingestion 狀態為 ${status}，回滾新檔、保留舊版`);
+        await rollbackUpload(client, vsId, fileObj.id, warnings);
         continue;
       }
+      ingested = true;
       upload.reason === 'new' ? uploadedNew++ : replaced++;
       // 新版就緒後才刪舊版 / 同檔名 legacy
       for (const old of upload.deleteAfterUpload) {
@@ -279,6 +340,10 @@ async function runSync(client, vsId, warnings) {
       }
     } catch (err) {
       warnings.push(`上傳 ${upload.path} 失敗：${err.message}`);
+      if (createdFileId && !ingested) {
+        // 中途（含等 ingestion 時的例外）失敗：嘗試回滾剛建立的檔案，避免殘檔
+        await rollbackUpload(client, vsId, createdFileId, warnings);
+      }
     }
   }
 
@@ -305,7 +370,9 @@ async function runSync(client, vsId, warnings) {
 export async function main(argv = process.argv.slice(2)) {
   const isList = argv.includes('--list');
   const isForce = process.env.FORCE_SYNC === '1';
-  const strict = isList || isForce; // 這兩種模式錯誤 exit 1，其餘一律 exit 0 不擋 build
+  const isProduction = process.env.VERCEL_ENV === 'production';
+  // --list / FORCE_SYNC（本地手動測試）錯誤 exit 1；production build 永遠 exit 0 不擋 build
+  const strict = (isList || isForce) && !isProduction;
 
   if (!isList && !isForce && process.env.VERCEL_ENV !== 'production') {
     console.log('[sync-knowledge] skip（非 production，僅 VERCEL_ENV=production 或 FORCE_SYNC=1 時同步）');
