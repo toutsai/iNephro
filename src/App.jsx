@@ -106,6 +106,7 @@ function App() {
 
   const navigate = (next) => {
     if (lesson.active) closeLesson();
+    else if (next !== view) stopSpeaking(); // 換頁就停止朗讀
     setView(next);
   };
 
@@ -114,7 +115,9 @@ function App() {
   const lastPageRef = useRef(null);
   const pageId = `${view}:${lesson.key || ''}`;
   useEffect(() => {
-    if (lastPageRef.current !== null && lastPageRef.current !== pageId) {
+    // 正在提問列打字（例如在講解頁直接提問）就不要把焦點搶走
+    const typing = document.activeElement?.closest?.('.askbar');
+    if (lastPageRef.current !== null && lastPageRef.current !== pageId && !typing) {
       mainRef.current?.focus({ preventScroll: true });
     }
     lastPageRef.current = pageId;
@@ -126,8 +129,13 @@ function App() {
     const question = text || input;
     if (!question || !question.trim()) return;
     if (lesson.active) closeLesson();
+    // 桌機首頁的提問列在送出後會換成底部那一個，把焦點接過去
+    const fromHero = document.activeElement?.closest?.('.askbar--hero');
     setView('ask');
     handleSend(text);
+    if (fromHero) {
+      requestAnimationFrame(() => document.getElementById('ask-main')?.focus({ preventScroll: true }));
+    }
   };
 
   const askWithPrompt = (label, prompt) => {
@@ -151,7 +159,7 @@ function App() {
   // 點精選主題：進入講解頁，醫師逐段朗讀既有的重點；AI 完整回答靜音取得，放在可展開區塊
   const openTopic = (key) => {
     const topic = TOPIC_DATA[key];
-    if (!topic) return;
+    if (!topic || isSending) return; // 查詢中不開新主題（與改版前相同）
     if (!PRESENTER_TOPICS[key]) {
       askWithPrompt(topic.title, topic.prompt);
       return;
@@ -247,7 +255,7 @@ function App() {
   const showBottomAsk = view === 'ask' || inLesson;
 
   return (
-    <div className="app" data-view={view}>
+    <div className="app" data-view={view} data-speaking={isDoctorSpeaking ? 'true' : undefined}>
       <a className="skip-link" href="#main-content">跳到主要內容</a>
 
       <MobileHeader settings={settings} />
@@ -318,7 +326,7 @@ function App() {
             <div className="page egfr-page">
               <div className="page-head">
                 <h1>腎功能計算 (eGFR)</h1>
-                <p className="lead">輸入抽血報告的肌酸酐數值，換算腎絲球過濾率。</p>
+                <p className="lead">輸入抽血報告的肌酸酐數值，估算腎絲球過濾率。</p>
               </div>
               <EGFRCalculator />
             </div>

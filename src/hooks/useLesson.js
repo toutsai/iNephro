@@ -21,6 +21,8 @@ export function useLesson({ topics, speak, stopSpeaking }) {
   const [state, setState] = useState(IDLE);
   const speakRef = useRef(speak);
   const stopRef = useRef(stopSpeaking);
+  // 目前這一次朗讀的識別；講解自己換段時會先換掉，舊朗讀的 onCancel 就不會誤把講解暫停
+  const activeSpeechRef = useRef(null);
 
   useEffect(() => {
     speakRef.current = speak;
@@ -36,15 +38,25 @@ export function useLesson({ topics, speak, stopSpeaking }) {
     if (!step) return;
     const startedAt = Date.now();
     const { key, step: index, run } = state;
+    const token = {};
+    activeSpeechRef.current = token;
+    const isSameStep = (current) => (
+      current.key === key && current.step === index && current.run === run && current.playing
+    );
     speakRef.current(lessonStepSpeech(step), {
-      onEnd: () => {
+      onEnd: (info) => {
+        // 以「實際出聲的時間」判斷有沒有真的唸出來（不含等語音檔下載的時間）
+        const spokenMs = typeof info?.spokenMs === 'number' ? info.spokenMs : Date.now() - startedAt;
         setState(current => {
           // 使用者已經跳段／暫停／離開：這次的結束事件作廢
-          if (current.key !== key || current.step !== index || current.run !== run || !current.playing) {
-            return current;
-          }
-          return nextLessonState(current, topic.steps.length, Date.now() - startedAt);
+          if (!isSameStep(current)) return current;
+          return nextLessonState(current, topic.steps.length, spokenMs);
         });
+      },
+      // 被別的朗讀（例如問答的回答）或「停止」打斷：講解改為暫停，不要卡在「講解中」
+      onCancel: () => {
+        if (activeSpeechRef.current !== token) return;
+        setState(current => (isSameStep(current) ? { ...current, playing: false } : current));
       },
     });
     // 只在「第幾段／是否播放／第幾次播放」改變時重唸；speak 本身換新（語音清單載入）不重唸

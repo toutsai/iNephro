@@ -103,6 +103,29 @@ describe('useLesson', () => {
     expect(result.current).toMatchObject({ step: 0, playing: false, done: false });
   });
 
+  it('等語音檔下載很久但實際沒出聲（spokenMs 為 0）時也不前進', () => {
+    const { result, lastOnEnd } = setup();
+    act(() => result.current.start('demo'));
+    act(() => { vi.advanceTimersByTime(5000); lastOnEnd()({ spokenMs: 0 }); });
+    expect(result.current).toMatchObject({ step: 0, playing: false, done: false });
+  });
+
+  it('被別的朗讀或「停止」打斷時改為暫停，不卡在講解中', () => {
+    const { result, speak } = setup();
+    act(() => result.current.start('demo'));
+    act(() => speak.mock.calls.at(-1)[1].onCancel());
+    expect(result.current).toMatchObject({ step: 0, playing: false, done: false, active: true });
+  });
+
+  it('講解自己換段時，上一段的 onCancel 不會把講解暫停', () => {
+    const { result, speak } = setup();
+    act(() => result.current.start('demo'));
+    const firstCancel = speak.mock.calls.at(-1)[1].onCancel;
+    act(() => result.current.goTo(1));
+    act(() => firstCancel());
+    expect(result.current).toMatchObject({ step: 1, playing: true });
+  });
+
   it('關閉後回到未啟用並停止朗讀', () => {
     const { result, stopSpeaking } = setup();
     act(() => result.current.start('demo'));

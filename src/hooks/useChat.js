@@ -101,7 +101,7 @@ async function fetchAnswer(userPrompt) {
   const { reply, confidence } = data;
 
   // 安全警示與服務不可用訊息不進本機快取，避免錯誤情境被重播。
-  if (!NON_CACHEABLE_CONFIDENCE.has(confidence)) {
+  if (typeof reply === 'string' && reply && !NON_CACHEABLE_CONFIDENCE.has(confidence)) {
     try {
       localStorage.setItem(cacheKey, JSON.stringify({
         reply,

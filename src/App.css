@@ -170,7 +170,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 .app {
   display: grid;
   height: 100%;
-  grid-template-columns: clamp(264px, 15.5rem, 320px) minmax(0, 1fr) clamp(300px, min(20rem, 27vw), 400px);
+  grid-template-columns: clamp(264px, min(15.5rem, 24vw), 320px) minmax(0, 1fr) clamp(300px, min(20rem, 27vw), 400px);
   grid-template-areas: "nav main dock";
 }
 
@@ -178,6 +178,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 
 .app-main {
   grid-area: main;
+  container: main / inline-size;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -362,11 +363,12 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 }
 .segmented-item {
   min-height: 44px;
-  padding: 0.25rem 0.4rem;
+  padding: 0.25rem 0.15rem;
   border: 1px solid var(--control-border);
   border-radius: 10px;
   background: var(--surface);
   font-size: 0.94rem;
+  white-space: nowrap;
 }
 .segmented-item.is-selected {
   border: 2px solid var(--primary);
@@ -571,7 +573,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   background: var(--surface);
   text-align: left;
 }
-.topic-card:hover {
+.topic-card:hover:not(:disabled) {
   border-color: var(--primary);
   box-shadow: 0 0 0 1px var(--primary);
 }
@@ -837,6 +839,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   text-align: center;
 }
 .dock-panel {
+  container: dock / inline-size;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1093,6 +1096,34 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   text-align: center;
 }
 
+/* ---------- 13b. 欄位變窄時（視窗窄或字級大）的讓位規則 ---------- */
+/* 內容欄窄：送出鈕只留圖示，把寬度留給輸入框 */
+@container main (max-width: 34rem) {
+  .page-scroll { padding-left: 20px; padding-right: 20px; }
+  .askbar-dock { padding-left: 20px; padding-right: 20px; }
+  .askbar-send {
+    min-width: 48px;
+    padding: 0 0.8rem;
+  }
+  .askbar-send-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+/* 醫師卡窄：主要按鈕獨佔一行，上一段／下一段排第二行，文字不會被裁掉 */
+@container dock (max-width: calc(130px + 6.5rem)) {
+  .dock-controls--lesson { flex-wrap: wrap; }
+  .dock-controls--lesson .dock-button--primary {
+    order: -1;
+    flex: 1 0 100%;
+  }
+  .dock-controls--lesson .dock-button--icon { flex: 1 1 0; }
+}
+
 /* ---------- 14. 手機／平板（≤1024px）：醫師固定在上方 ---------- */
 @media (max-width: 1024px) {
   .app {
@@ -1181,7 +1212,10 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     align-self: end;
     height: 132px;
   }
-  .dock-panel { display: contents; }
+  .dock-panel {
+    display: contents;
+    container-type: normal;
+  }
   .dock-caption {
     grid-area: caption;
     min-height: 0;
@@ -1204,9 +1238,25 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   .dock-button { min-height: 48px; }
   .dock-button--icon { flex-basis: 48px; }
 
-  /* 工具頁不需要醫師（與改版前相同），把空間留給內容 */
-  .app[data-view="nutrition"] .doctor-dock,
-  .app[data-view="egfr"] .doctor-dock { display: none; }
+  /* 工具頁不需要醫師（與改版前相同），把空間留給內容；但朗讀中要留下「停止朗讀」 */
+  .app[data-view="nutrition"]:not([data-speaking]) .doctor-dock,
+  .app[data-view="egfr"]:not([data-speaking]) .doctor-dock { display: none; }
+  .app[data-view="nutrition"] .dock-card,
+  .app[data-view="egfr"] .dock-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "top controls";
+    align-items: center;
+    padding: 6px 16px;
+  }
+  .app[data-view="nutrition"] .dock-stage,
+  .app[data-view="nutrition"] .dock-caption,
+  .app[data-view="egfr"] .dock-stage,
+  .app[data-view="egfr"] .dock-caption { display: none; }
+  .app[data-view="nutrition"] .dock-top,
+  .app[data-view="nutrition"] .dock-controls,
+  .app[data-view="egfr"] .dock-top,
+  .app[data-view="egfr"] .dock-controls { padding: 0; }
 
   .notice-bar {
     position: static;
@@ -1286,9 +1336,17 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   }
 }
 
-/* 螢幕很矮（多半是手機鍵盤打開）：收起醫師橫條，把空間留給內容與輸入 */
+/* 螢幕很矮（手機橫放或鍵盤打開）：醫師橫條縮成一行，只留狀態與控制鈕（暫停／停止一定要按得到） */
 @media (max-width: 1024px) and (max-height: 520px) {
-  .doctor-dock { display: none; }
+  .dock-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "top controls";
+    align-items: center;
+    padding: 6px 16px;
+  }
+  .dock-stage, .dock-caption, .dock-progress { display: none; }
+  .dock-top, .dock-controls { padding: 0; }
 }
 
 /* ---------- 15. 無障礙 ---------- */

@@ -13,7 +13,7 @@ function TopicsPage({ onOpenTopic, onAskKeyword, isSending }) {
 
       <section className="section" aria-labelledby="topics-featured">
         <h2 id="topics-featured">精選主題</h2>
-        <TopicCards onOpenTopic={onOpenTopic} />
+        <TopicCards onOpenTopic={onOpenTopic} disabled={isSending} />
       </section>
 
       <section className="section" aria-labelledby="topics-all">

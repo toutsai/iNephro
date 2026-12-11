@@ -15,7 +15,7 @@ function HomeStart({ askBar, randomTopics, onRefreshTopics, onOpenTopic, onAskKe
 
       <section className="section" aria-labelledby="home-topics">
         <h2 id="home-topics">精選主題</h2>
-        <TopicCards onOpenTopic={onOpenTopic} />
+        <TopicCards onOpenTopic={onOpenTopic} disabled={isSending} />
       </section>
 
       <section className="section" aria-labelledby="home-hot">

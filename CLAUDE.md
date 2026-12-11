@@ -56,7 +56,7 @@
 | `src/components/` | NavRail（導覽＋手機標題列／分頁）, DoctorDock（唯一的 3D 醫師＋字幕＋控制）, AskBar, ChatArea, HomeStart, TopicsPage, TopicCards, LessonView（逐段講解頁）, NutritionPage, NutritionResult, EGFRCalculator, SettingsPanel, Icon, ErrorBoundary |
 | `src/hooks/` | useChat（對話+快取；`requestAnswer` 只取回答）, useSpeech（TTS+語音輸入；`speak(text,{onEnd})`）, useLesson（逐段講解狀態機）, useNutrition, useMediaQuery |
 | `src/utils/` | parseMessage, nutritionHelpers, egfrCalculator, fontSize（三段字級）, caption（字幕取句）, messageVariant |
-| `src/test/` | Vitest 測試（apiSecurity, egfrCalculator, nutrition, parseMessage, useChat, useLesson, uiHelpers）|
+| `src/test/` | Vitest 測試（apiSecurity, egfrCalculator, nutrition, parseMessage, useChat, useLesson, useSpeech, uiHelpers）|
 | `api/chat.js` | AI 端點（Responses API + file_search 知識庫 + Redis 快取 + 速率限制；失敗不降級，**大檔**）|
 | `api/_shared/security.js` | API 共用安全 helpers（P0 醫療安全 guardrails）|
 | `api/_shared/instructions.js` | AI 系統指示**正本**（醫療語意紅線：改動前必問使用者）|

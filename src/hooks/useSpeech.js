@@ -16,6 +16,13 @@ export function useSpeech() {
   const hardStopRef = useRef(null);
   // 朗讀世代編號：每次 speak／stop 都 +1，讓舊朗讀殘留的計時器與回呼自動失效
   const speechIdRef = useRef(0);
+  // 目前這段朗讀「被打斷」時要通知誰（options.onCancel）
+  const cancelRef = useRef(null);
+  const notifyCancelled = useCallback(() => {
+    const onCancel = cancelRef.current;
+    cancelRef.current = null;
+    if (onCancel) onCancel();
+  }, []);
 
   const clearSpeechTimers = useCallback(() => {
     if (revealTimerRef.current) clearInterval(revealTimerRef.current);
@@ -91,7 +98,9 @@ export function useSpeech() {
   const isMobileDevice = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
   // 瀏覽器原生 TTS（桌面版或降級用）
-  const speakWithBrowser = useCallback((textToSpeak, startKTVTimer, finishSpeaking, isCurrent) => {
+  // ctl：{ isCurrent, markStarted, hasStarted }
+  const speakWithBrowser = useCallback((textToSpeak, startKTVTimer, finishSpeaking, ctl) => {
+    const { isCurrent, markStarted, hasStarted } = ctl;
     const utterance = new SpeechSynthesisUtterance(textToSpeak);
     if (selectedVoice) {
       utterance.voice = selectedVoice;
@@ -111,6 +120,7 @@ export function useSpeech() {
 
     utterance.onstart = () => {
       if (!isCurrent()) return;
+      markStarted();
       setIsDoctorSpeaking(true);
       setTimeout(() => {
         if (isCurrent() && !hasReceivedBoundary && textToSpeak.length > 0) {
@@ -125,8 +135,12 @@ export function useSpeech() {
 
     // Chrome onend bug 修正
     if (checkIntervalRef.current) clearInterval(checkIntervalRef.current);
+    const queuedAt = Date.now();
     checkIntervalRef.current = setInterval(() => {
-      if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+      if (window.speechSynthesis.speaking) {
+        markStarted();
+      } else if (!window.speechSynthesis.pending && (hasStarted() || Date.now() - queuedAt > 2500)) {
+        // 還沒開始唸之前先等一下（有些引擎起步慢），避免把「還沒開始」誤判成「唸完了」
         finishSpeaking();
       }
     }, 500);
@@ -140,9 +154,12 @@ export function useSpeech() {
     }, 60000);
   }, [selectedVoice]);
 
-  // options.onEnd：這段文字「自然唸完」時呼叫一次；被新的朗讀或 stopSpeaking 打斷時不會呼叫
+  // options.onEnd({ spokenMs })：這段文字「自然結束」時呼叫一次；spokenMs 是實際出聲的時間（沒出聲為 0）
+  // options.onCancel()：被新的朗讀或 stopSpeaking 打斷時呼叫一次
   const speak = useCallback((rawText, options) => {
     const onEnd = options?.onEnd;
+    notifyCancelled(); // 上一段朗讀被這一段取代
+    cancelRef.current = options?.onCancel || null;
     const speechId = ++speechIdRef.current;
     const isCurrent = () => speechIdRef.current === speechId;
     window.speechSynthesis.cancel();
@@ -180,19 +197,41 @@ export function useSpeech() {
     };
 
     let finished = false;
+    let notified = false;
+    let startedAt = 0;
+    const ctl = {
+      isCurrent,
+      hasStarted: () => startedAt > 0,
+      // 真的開始出聲。若先前被誤判為結束，這裡讓它能再正常結束一次（畫面狀態不會卡住）
+      markStarted: () => {
+        if (!startedAt) startedAt = Date.now();
+        finished = false;
+      },
+    };
     const finishSpeaking = () => {
       if (finished || !isCurrent()) return;
       finished = true;
       setIsDoctorSpeaking(false);
       setRevealedIndex(textToSpeak.length);
       clearSpeechTimers();
-      if (onEnd) onEnd();
+      if (notified) return;
+      notified = true;
+      cancelRef.current = null;
+      if (onEnd) onEnd({ spokenMs: startedAt ? Date.now() - startedAt : 0 });
     };
 
     // === 行動版：用 Google Cloud TTS 台灣男聲 ===
     if (isMobileDevice && !isConfirmedMale.current) {
       setIsDoctorSpeaking(true);
       startKTVTimer(250); // Google Cloud TTS 語速較慢，250ms/字
+
+      let fellBack = false;
+      const fallbackToBrowser = () => {
+        if (fellBack || !isCurrent()) return;
+        fellBack = true;
+        clearSpeechTimers();
+        speakWithBrowser(textToSpeak, startKTVTimer, finishSpeaking, ctl);
+      };
 
       fetch('/api/tts-google', {
         method: 'POST',
@@ -209,36 +248,33 @@ export function useSpeech() {
           const audio = new Audio(url);
           audioRef.current = audio;
           audio.onended = () => { finishSpeaking(); URL.revokeObjectURL(url); };
-          audio.onerror = () => { finishSpeaking(); URL.revokeObjectURL(url); };
-          audio.play().catch(() => {
-            // iOS 可能需要使用者手勢才能播放，降級到瀏覽器 TTS
-            if (!isCurrent()) return;
-            clearSpeechTimers();
-            speakWithBrowser(textToSpeak, startKTVTimer, finishSpeaking, isCurrent);
-          });
+          // 還沒出聲就失敗 → 降級到瀏覽器 TTS；播到一半失敗 → 結束
+          audio.onerror = () => {
+            URL.revokeObjectURL(url);
+            if (ctl.hasStarted()) finishSpeaking();
+            else fallbackToBrowser();
+          };
+          // iOS 可能需要使用者手勢才能播放，失敗時降級到瀏覽器 TTS
+          audio.play().then(ctl.markStarted).catch(fallbackToBrowser);
         })
-        .catch(() => {
-          // Google Cloud TTS 失敗，降級到瀏覽器 TTS
-          if (!isCurrent()) return;
-          clearSpeechTimers();
-          speakWithBrowser(textToSpeak, startKTVTimer, finishSpeaking, isCurrent);
-        });
+        .catch(fallbackToBrowser); // Google Cloud TTS 失敗，降級到瀏覽器 TTS
 
       return;
     }
 
     // === 桌面版/已確認男聲：用瀏覽器原生 TTS ===
-    speakWithBrowser(textToSpeak, startKTVTimer, finishSpeaking, isCurrent);
-  }, [isMobileDevice, speakWithBrowser, clearSpeechTimers]);
+    speakWithBrowser(textToSpeak, startKTVTimer, finishSpeaking, ctl);
+  }, [isMobileDevice, speakWithBrowser, clearSpeechTimers, notifyCancelled]);
 
   const stopSpeaking = useCallback(() => {
     speechIdRef.current += 1; // 讓進行中的朗讀回呼（含 onEnd）失效
+    notifyCancelled();
     window.speechSynthesis.cancel();
     if (audioRef.current) { audioRef.current.pause(); audioRef.current = null; }
     setIsDoctorSpeaking(false);
     if (currentSpeechText) setRevealedIndex(currentSpeechText.length);
     clearSpeechTimers();
-  }, [currentSpeechText, clearSpeechTimers]);
+  }, [currentSpeechText, clearSpeechTimers, notifyCancelled]);
 
   const handleVoiceInput = (setInput) => {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
