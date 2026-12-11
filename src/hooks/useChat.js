@@ -25,6 +25,107 @@ export function getChatErrorMessage(error) {
   return KNOWLEDGE_UNAVAILABLE_MESSAGE;
 }
 
+const CACHE_KEY_PREFIX = 'inephro_cache_';
+const CACHE_EXPIRY = 24 * 60 * 60 * 1000; // 24小時過期
+
+const getCacheKey = (prompt) => CACHE_KEY_PREFIX + btoa(encodeURIComponent(prompt));
+
+// 取得回答：localStorage 快取 → 雲端 Edge Function（快取 + AI）。
+// 成功回傳 { reply, confidence }；失敗丟出錯誤（由呼叫端轉成安全訊息）。不動對話訊息、不朗讀。
+async function fetchAnswer(userPrompt) {
+  // === 第一層快取：localStorage（最快，0ms）===
+  const cacheKey = getCacheKey(userPrompt);
+  try {
+    const cached = localStorage.getItem(cacheKey);
+    if (cached) {
+      const { reply, timestamp, confidence } = JSON.parse(cached);
+      const age = Date.now() - timestamp;
+
+      if (NON_CACHEABLE_CONFIDENCE.has(confidence)) {
+        localStorage.removeItem(cacheKey);
+      } else if (age < CACHE_EXPIRY) {
+        console.log('⚡ localStorage 快取命中（0ms）');
+        return { reply, confidence };
+      } else {
+        localStorage.removeItem(cacheKey);
+      }
+    }
+  } catch (e) {
+    console.warn('讀取 localStorage 快取失敗:', e);
+  }
+
+  // === 第二層：雲端 Edge Function（快取 + AI）===
+  console.log('🌐 調用 Edge Function（雲端快取 + AI）');
+  const startTime = Date.now();
+
+  const response = await fetch('/api/chat', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      question: userPrompt
+    })
+  });
+
+  if (!response.ok) {
+    // 檢查回應是否為 JSON 格式
+    const contentType = response.headers.get('content-type');
+    if (contentType && contentType.includes('application/json')) {
+      const errorData = await response.json();
+      if (errorData.reply) {
+        // 後端給的安全／不可用訊息：照原文顯示，不進快取
+        return {
+          reply: errorData.reply,
+          confidence: errorData.confidence || 'unavailable',
+        };
+      }
+      throw new Error(`HTTP ${response.status}: ${errorData.error || 'Request failed'}`);
+    }
+    // HTML 錯誤頁面（如 504 Gateway Timeout）
+    if (response.status === 504) {
+      throw new Error('TIMEOUT');
+    }
+    throw new Error(`HTTP ${response.status}`);
+  }
+
+  const data = await response.json();
+  const responseTime = Date.now() - startTime;
+
+  if (data.fromCache) {
+    console.log(`✅ 雲端快取命中！(${responseTime}ms, 快取年齡: ${data.cacheAge}秒)`);
+  } else {
+    console.log(`✅ API 調用成功 (${responseTime}ms)`);
+  }
+
+  const { reply, confidence } = data;
+
+  // 安全警示與服務不可用訊息不進本機快取，避免錯誤情境被重播。
+  if (!NON_CACHEABLE_CONFIDENCE.has(confidence)) {
+    try {
+      localStorage.setItem(cacheKey, JSON.stringify({
+        reply,
+        confidence,
+        timestamp: Date.now()
+      }));
+    } catch (e) {
+      console.warn('localStorage 存儲失敗:', e);
+    }
+  }
+
+  return { reply, confidence };
+}
+
+// 給「講解頁的完整文字說明」用：只取回答，不加入對話、不朗讀。失敗時回安全訊息。
+export async function requestAnswer(userPrompt) {
+  try {
+    return await fetchAnswer(userPrompt);
+  } catch (error) {
+    console.error('AI 呼叫錯誤:', error);
+    return { reply: getChatErrorMessage(error), confidence: 'unavailable' };
+  }
+}
+
 export function useChat(speak, onSendCallback) {
   const [messages, setMessages] = useState(() => {
     try {
@@ -61,109 +162,11 @@ export function useChat(speak, onSendCallback) {
       setMessages(prev => prev.filter(msg => !msg.isThinking));
     };
 
-    // === 第一層快取：localStorage（最快，0ms）===
-    const CACHE_KEY_PREFIX = 'inephro_cache_';
-    const CACHE_EXPIRY = 24 * 60 * 60 * 1000; // 24小時過期
-
-    const getCacheKey = (prompt) => {
-      return CACHE_KEY_PREFIX + btoa(encodeURIComponent(prompt));
-    };
-
-    const cacheKey = getCacheKey(userPrompt);
     try {
-      const cached = localStorage.getItem(cacheKey);
-      if (cached) {
-        const { reply, timestamp, confidence } = JSON.parse(cached);
-        const age = Date.now() - timestamp;
-
-        if (NON_CACHEABLE_CONFIDENCE.has(confidence)) {
-          localStorage.removeItem(cacheKey);
-        } else if (age < CACHE_EXPIRY) {
-          console.log('⚡ localStorage 快取命中（0ms）');
-          removeThinkingMessage();
-          setMessages(prev => [...prev, { role: 'doctor', text: reply, confidence }]);
-          speak(reply);
-          setIsSending(false);
-          return;
-        } else {
-          localStorage.removeItem(cacheKey);
-        }
-      }
-    } catch (e) {
-      console.warn('讀取 localStorage 快取失敗:', e);
-    }
-
-    // === 第二層：雲端 Edge Function（快取 + AI）===
-    try {
-      console.log('🌐 調用 Edge Function（雲端快取 + AI）');
-      const startTime = Date.now();
-
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          question: userPrompt
-        })
-      });
-
-      if (!response.ok) {
-        // 檢查回應是否為 JSON 格式
-        const contentType = response.headers.get('content-type');
-        if (contentType && contentType.includes('application/json')) {
-          const errorData = await response.json();
-          if (errorData.reply) {
-            removeThinkingMessage();
-            setMessages(prev => [...prev, {
-              role: 'doctor',
-              text: errorData.reply,
-              confidence: errorData.confidence || 'unavailable',
-            }]);
-            speak(errorData.reply);
-            setIsSending(false);
-            return;
-          }
-          throw new Error(`HTTP ${response.status}: ${errorData.error || 'Request failed'}`);
-        } else {
-          // HTML 錯誤頁面（如 504 Gateway Timeout）
-          if (response.status === 504) {
-            throw new Error('TIMEOUT');
-          }
-          throw new Error(`HTTP ${response.status}`);
-        }
-      }
-
-      const data = await response.json();
-      const responseTime = Date.now() - startTime;
-
-      if (data.fromCache) {
-        console.log(`✅ 雲端快取命中！(${responseTime}ms, 快取年齡: ${data.cacheAge}秒)`);
-      } else {
-        console.log(`✅ API 調用成功 (${responseTime}ms)`);
-      }
-
-      const { reply, confidence } = data;
-
+      const { reply, confidence } = await fetchAnswer(userPrompt);
       removeThinkingMessage();
       setMessages(prev => [...prev, { role: 'doctor', text: reply, confidence }]);
       speak(reply);
-
-      // 安全警示與服務不可用訊息不進本機快取，避免錯誤情境被重播。
-      if (!NON_CACHEABLE_CONFIDENCE.has(confidence)) {
-        try {
-          localStorage.setItem(cacheKey, JSON.stringify({
-            reply,
-            confidence,
-            timestamp: Date.now()
-          }));
-        } catch (e) {
-          console.warn('localStorage 存儲失敗:', e);
-        }
-      }
-
-      return;
-
     } catch (error) {
       console.error('AI 呼叫錯誤:', error);
       removeThinkingMessage();

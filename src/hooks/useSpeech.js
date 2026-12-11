@@ -13,6 +13,18 @@ export function useSpeech() {
   const [currentSpeechText, setCurrentSpeechText] = useState('');
   const revealTimerRef = useRef(null);
   const checkIntervalRef = useRef(null);
+  const hardStopRef = useRef(null);
+  // 朗讀世代編號：每次 speak／stop 都 +1，讓舊朗讀殘留的計時器與回呼自動失效
+  const speechIdRef = useRef(0);
+
+  const clearSpeechTimers = useCallback(() => {
+    if (revealTimerRef.current) clearInterval(revealTimerRef.current);
+    if (checkIntervalRef.current) clearInterval(checkIntervalRef.current);
+    if (hardStopRef.current) clearTimeout(hardStopRef.current);
+    revealTimerRef.current = null;
+    checkIntervalRef.current = null;
+    hardStopRef.current = null;
+  }, []);
 
   // 記錄是否確認為男聲
   const isConfirmedMale = useRef(false);
@@ -78,9 +90,64 @@ export function useSpeech() {
   // 偵測是否為行動裝置（用 Google Cloud TTS 男聲取代瀏覽器女聲）
   const isMobileDevice = typeof navigator !== 'undefined' && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-  const speak = useCallback((rawText) => {
+  // 瀏覽器原生 TTS（桌面版或降級用）
+  const speakWithBrowser = useCallback((textToSpeak, startKTVTimer, finishSpeaking, isCurrent) => {
+    const utterance = new SpeechSynthesisUtterance(textToSpeak);
+    if (selectedVoice) {
+      utterance.voice = selectedVoice;
+      utterance.lang = selectedVoice.lang;
+    }
+    utterance.rate = 1.0;
+    utterance.pitch = isConfirmedMale.current ? 0.9 : 0.7;
+
+    let hasReceivedBoundary = false;
+    utterance.onboundary = (event) => {
+      if (!isCurrent()) return;
+      if (event.charIndex !== undefined) {
+        hasReceivedBoundary = true;
+        setRevealedIndex(event.charIndex + (event.charLength || 1));
+      }
+    };
+
+    utterance.onstart = () => {
+      if (!isCurrent()) return;
+      setIsDoctorSpeaking(true);
+      setTimeout(() => {
+        if (isCurrent() && !hasReceivedBoundary && textToSpeak.length > 0) {
+          startKTVTimer();
+        }
+      }, 500);
+    };
+
+    utterance.onend = () => finishSpeaking();
+    utterance.onerror = () => finishSpeaking();
+    window.speechSynthesis.speak(utterance);
+
+    // Chrome onend bug 修正
+    if (checkIntervalRef.current) clearInterval(checkIntervalRef.current);
+    checkIntervalRef.current = setInterval(() => {
+      if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending) {
+        finishSpeaking();
+      }
+    }, 500);
+
+    // 60 秒上限（Chrome 長文本可能卡住）。只對這一次朗讀有效，不會切斷之後的朗讀。
+    if (hardStopRef.current) clearTimeout(hardStopRef.current);
+    hardStopRef.current = setTimeout(() => {
+      if (!isCurrent()) return;
+      if (window.speechSynthesis.speaking) window.speechSynthesis.cancel();
+      finishSpeaking();
+    }, 60000);
+  }, [selectedVoice]);
+
+  // options.onEnd：這段文字「自然唸完」時呼叫一次；被新的朗讀或 stopSpeaking 打斷時不會呼叫
+  const speak = useCallback((rawText, options) => {
+    const onEnd = options?.onEnd;
+    const speechId = ++speechIdRef.current;
+    const isCurrent = () => speechIdRef.current === speechId;
     window.speechSynthesis.cancel();
     if (audioRef.current) { audioRef.current.pause(); audioRef.current = null; }
+    clearSpeechTimers();
 
     // 清理文字
     let textToSpeak = rawText.split('///')[0];
@@ -101,20 +168,25 @@ export function useSpeech() {
 
     // KTV 字幕計時器（接受速度參數）
     const startKTVTimer = (msPerChar = 200) => {
+      if (!isCurrent()) return;
       if (revealTimerRef.current) clearInterval(revealTimerRef.current);
       let idx = 0;
       revealTimerRef.current = setInterval(() => {
+        if (!isCurrent()) return;
         idx += 1;
         setRevealedIndex(Math.min(idx, textToSpeak.length));
         if (idx >= textToSpeak.length) clearInterval(revealTimerRef.current);
       }, msPerChar);
     };
 
+    let finished = false;
     const finishSpeaking = () => {
+      if (finished || !isCurrent()) return;
+      finished = true;
       setIsDoctorSpeaking(false);
       setRevealedIndex(textToSpeak.length);
-      if (revealTimerRef.current) clearInterval(revealTimerRef.current);
-      if (checkIntervalRef.current) clearInterval(checkIntervalRef.current);
+      clearSpeechTimers();
+      if (onEnd) onEnd();
     };
 
     // === 行動版：用 Google Cloud TTS 台灣男聲 ===
@@ -132,6 +204,7 @@ export function useSpeech() {
           return res.blob();
         })
         .then(blob => {
+          if (!isCurrent()) return;
           const url = URL.createObjectURL(blob);
           const audio = new Audio(url);
           audioRef.current = audio;
@@ -139,95 +212,52 @@ export function useSpeech() {
           audio.onerror = () => { finishSpeaking(); URL.revokeObjectURL(url); };
           audio.play().catch(() => {
             // iOS 可能需要使用者手勢才能播放，降級到瀏覽器 TTS
-            finishSpeaking();
-            speakWithBrowser(textToSpeak, startKTVTimer, finishSpeaking);
+            if (!isCurrent()) return;
+            clearSpeechTimers();
+            speakWithBrowser(textToSpeak, startKTVTimer, finishSpeaking, isCurrent);
           });
         })
         .catch(() => {
           // Google Cloud TTS 失敗，降級到瀏覽器 TTS
-          speakWithBrowser(textToSpeak, startKTVTimer, finishSpeaking);
+          if (!isCurrent()) return;
+          clearSpeechTimers();
+          speakWithBrowser(textToSpeak, startKTVTimer, finishSpeaking, isCurrent);
         });
 
       return;
     }
 
     // === 桌面版/已確認男聲：用瀏覽器原生 TTS ===
-    speakWithBrowser(textToSpeak, startKTVTimer, finishSpeaking);
-  }, [selectedVoice, isMobileDevice]);
-
-  // 瀏覽器原生 TTS（桌面版或降級用）
-  const speakWithBrowser = useCallback((textToSpeak, startKTVTimer, finishSpeaking) => {
-    const utterance = new SpeechSynthesisUtterance(textToSpeak);
-    if (selectedVoice) {
-      utterance.voice = selectedVoice;
-      utterance.lang = selectedVoice.lang;
-    }
-    utterance.rate = 1.0;
-    utterance.pitch = isConfirmedMale.current ? 0.9 : 0.7;
-
-    let hasReceivedBoundary = false;
-    utterance.onboundary = (event) => {
-      if (event.charIndex !== undefined) {
-        hasReceivedBoundary = true;
-        setRevealedIndex(event.charIndex + (event.charLength || 1));
-      }
-    };
-
-    utterance.onstart = () => {
-      setIsDoctorSpeaking(true);
-      setTimeout(() => {
-        if (!hasReceivedBoundary && textToSpeak.length > 0) {
-          startKTVTimer();
-        }
-      }, 500);
-    };
-
-    utterance.onend = () => finishSpeaking();
-    utterance.onerror = () => finishSpeaking();
-    window.speechSynthesis.speak(utterance);
-
-    // Chrome onend bug 修正
-    checkIntervalRef.current = setInterval(() => {
-      if (!window.speechSynthesis.speaking) {
-        finishSpeaking();
-      }
-    }, 500);
-
-    setTimeout(() => {
-      if (checkIntervalRef.current) clearInterval(checkIntervalRef.current);
-      if (revealTimerRef.current) clearInterval(revealTimerRef.current);
-      if (window.speechSynthesis.speaking) window.speechSynthesis.cancel();
-      setIsDoctorSpeaking(false);
-      setRevealedIndex(textToSpeak.length);
-    }, 60000);
-  }, [selectedVoice]);
+    speakWithBrowser(textToSpeak, startKTVTimer, finishSpeaking, isCurrent);
+  }, [isMobileDevice, speakWithBrowser, clearSpeechTimers]);
 
   const stopSpeaking = useCallback(() => {
+    speechIdRef.current += 1; // 讓進行中的朗讀回呼（含 onEnd）失效
     window.speechSynthesis.cancel();
     if (audioRef.current) { audioRef.current.pause(); audioRef.current = null; }
     setIsDoctorSpeaking(false);
     if (currentSpeechText) setRevealedIndex(currentSpeechText.length);
-    if (revealTimerRef.current) clearInterval(revealTimerRef.current);
-    if (checkIntervalRef.current) clearInterval(checkIntervalRef.current);
-  }, [currentSpeechText]);
+    clearSpeechTimers();
+  }, [currentSpeechText, clearSpeechTimers]);
 
   const handleVoiceInput = (setInput) => {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognition) return;
-    if (isRecording) { setIsRecording(false); return; }
+    if (!SpeechRecognition) return false;
+    if (isRecording) { setIsRecording(false); return true; }
 
     const recognition = new SpeechRecognition();
     recognition.lang = 'zh-TW';
     recognition.interimResults = true;
     recognition.continuous = false;
 
-    recognition.onstart = () => { setIsRecording(true); setInput('正在聆聽...'); };
+    recognition.onstart = () => { setIsRecording(true); setInput(''); };
     recognition.onresult = (e) => {
       const transcript = Array.from(e.results).map(r => r[0].transcript).join('');
       setInput(transcript);
     };
     recognition.onend = () => setIsRecording(false);
     recognition.start();
+    return true;
   };
 
   return {

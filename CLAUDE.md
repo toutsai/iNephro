@@ -50,13 +50,13 @@
 ## 重要檔案（行數會變，勿信舊數字；>400 行的檔案用 Grep 定位後分段 Read）
 | 檔案 | 用途 |
 |------|------|
-| `src/App.jsx` | 主元件組合器 |
-| `src/App.css` | 全部樣式（**大檔**，CSS Variables 主題系統）|
+| `src/App.jsx` | 主元件組合器（版面：導覽｜內容｜醫師；`view` 切換四個頁面）|
+| `src/App.css` | 全部樣式（**大檔**，檔頭有分節目錄；token 亮／暗兩套都要定義）|
 | `src/Doctor3D.jsx` | 3D 醫師（目光跟隨 + morph targets，**大檔**）|
-| `src/components/` | ChatArea, Sidebar, EGFRCalculator, NutritionModal, NutritionResult, ErrorBoundary |
-| `src/hooks/` | useChat（對話+快取）, useSpeech（TTS+語音輸入）, useNutrition |
-| `src/utils/` | parseMessage, nutritionHelpers, egfrCalculator |
-| `src/test/` | Vitest 測試（apiSecurity, egfrCalculator, nutrition, parseMessage, useChat）|
+| `src/components/` | NavRail（導覽＋手機標題列／分頁）, DoctorDock（唯一的 3D 醫師＋字幕＋控制）, AskBar, ChatArea, HomeStart, TopicsPage, TopicCards, LessonView（逐段講解頁）, NutritionPage, NutritionResult, EGFRCalculator, SettingsPanel, Icon, ErrorBoundary |
+| `src/hooks/` | useChat（對話+快取；`requestAnswer` 只取回答）, useSpeech（TTS+語音輸入；`speak(text,{onEnd})`）, useLesson（逐段講解狀態機）, useNutrition, useMediaQuery |
+| `src/utils/` | parseMessage, nutritionHelpers, egfrCalculator, fontSize（三段字級）, caption（字幕取句）, messageVariant |
+| `src/test/` | Vitest 測試（apiSecurity, egfrCalculator, nutrition, parseMessage, useChat, useLesson, uiHelpers）|
 | `api/chat.js` | AI 端點（Responses API + file_search 知識庫 + Redis 快取 + 速率限制；失敗不降級，**大檔**）|
 | `api/_shared/security.js` | API 共用安全 helpers（P0 醫療安全 guardrails）|
 | `api/_shared/instructions.js` | AI 系統指示**正本**（醫療語意紅線：改動前必問使用者）|
@@ -72,7 +72,8 @@ IMPROVEMENTS 類）皆為歷史設定文件，只在處理對應主題（TTS/Red
 ## 技術地雷（改相關程式前必讀）
 - 3D 模型是 ReadyPlayerMe GLB，骨骼用 quaternion 旋轉，**不可用 euler 覆蓋手臂**（會破壞姿勢）。
 - 只安全動畫：Head、Spine2、morph targets（mouthOpen、mouthSmile）。
-- CSS 用 CSS Variables 管理亮/暗色主題；行動/平板斷點 1024px。
+- CSS 用 CSS Variables 管理亮/暗色主題；行動/平板斷點 1024px。可互動元件的邊框用 `--control-border`（對比 ≥3:1），`--line` 只能當裝飾線。
+- 全站只有一個 `<Doctor3D>`（在 `DoctorDock`）；**不要再加彈窗／全頁遮罩或第二個 3D 實例**。朗讀的計時器與回呼靠 `useSpeech` 的「朗讀世代編號」失效，新增朗讀入口一律走 `speak()`／`stopSpeaking()`。
 - Vercel Edge Function 不穩定支援 `for await` streaming。
 - Chrome speechSynthesis 長文本可能不觸發 onend，需輪詢檢查。
 - OpenAI Assistants API 已於 2026-08-26 被官方關閉；chat 於 2026-12 遷移至 Responses API
@@ -84,6 +85,10 @@ IMPROVEMENTS 類）皆為歷史設定文件，只在處理對應主題（TTS/Red
 **最後更新**: 2026-12-11
 
 ### 近期已完成（詳細歷史見 git log 與 docs/claude/archive/）
+- [x] **UI 改版**（2026-12-11，分支 `claude/loving-feynman-mmsoch`，draft PR 待合併）：
+  導覽｜內容｜醫師三欄（手機醫師在上方）、精選主題改為頁內逐段講解（取代全螢幕
+  presenter 彈窗）、飲食查詢與 eGFR 改內嵌頁、字級三段、對比合格的亮／暗 token。
+  詳見 docs/claude/plans/2026-12-11-ui-redesign.md（含我代為決定的 N1–N20）。
 - [x] **Responses API 遷移**（Assistants API 於 2026-08-26 被 OpenAI 關閉導致全站 503；
   詳見 docs/claude/plans/2026-11-19-responses-api-migration.md。vector store 仍在：
   `vs_69515da2e7708191bce1e96e76ddc22b`，39 個檔案）
@@ -95,4 +100,6 @@ IMPROVEMENTS 類）皆為歷史設定文件，只在處理對應主題（TTS/Red
 - [ ] 知識庫 repo 同步管線（使用者已選定方案：repo `knowledge/` 資料夾 → 部署時同步
   到 vector store；尚未實作）
 - [ ] 部分回答無 file_citation（confidence 顯示 medium 而非 high）— 觀察中，必要時改判準
+- [ ] **UI 改版待實測**：真實語音（桌機、手機 Google TTS、iOS）與真機 3D 效能需在 Vercel 預覽上確認
+- [ ] UI 改版待使用者決定：飲食查詢是否顯示 API 的 `detail` 說明、eGFR 未滿 18 歲的處理、是否加「自動朗讀／語速」設定
 - [ ] 3D 模型表情有限、前端串流、讚/踩回饋、URL 路由（舊待辦）
