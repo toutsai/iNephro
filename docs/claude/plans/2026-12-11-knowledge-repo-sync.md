@@ -54,3 +54,8 @@ production vector store（`vs_69515da2e7708191bce1e96e76ddc22b`）。從此更�
 ## 部署路徑
 遠端 session 規則：push `claude/...` 分支 → draft PR → 使用者 merge →
 Vercel 自動部署（production build 觸發首次同步）。
+
+## 複驗後遺留待辦（低嚴重度，覆核判定不擋 merge，2026-12-11）
+- [ ] `in_progress` 殘檔視同 invalid 會在罕見併發 build 時刪到前一 build 正在 ingestion 的檔（損害有限、下輪自癒）→ 改為跳過＋警告
+- [ ] 404 孤兒 entry 只略過不清理，每輪重複警告 → 對其呼叫 vectorStores.files.delete
+- [ ] README 補一句：殘檔異常後的那一輪，新版與同名舊檔會並存一輪（保守策略取捨）
