@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/sync-knowledge.mjs && vite build",
+    "sync-knowledge": "node scripts/sync-knowledge.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "warmup": "node scripts/warmup-cache.js",

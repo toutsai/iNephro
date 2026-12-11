@@ -63,6 +63,8 @@
 | `api/nutrition.js` | 營養查詢（2180 食物 + NKF 鉀分級）|
 | `api/warmup.js` / `api/tts-google.js` / `api/tts-taiwanese.js` | 快取預熱 cron / Google TTS / 台語 TTS |
 | `vercel.json` | 部署設定（CSP + 快取標頭 + cron）|
+| `knowledge/` | 衛教知識庫**正本**（丟檔→push→merge 後 production build 自動同步到 vector store；見其 README）|
+| `scripts/sync-knowledge.mjs` | 知識庫同步腳本（無狀態 diff、legacy 舊檔不動僅同名取代；`--list` 盤點）|
 | `public/doctor.glb` | 3D 醫師模型（ReadyPlayerMe）|
 
 根目錄除 `README.md` 與本檔外的其餘 .md（SETUP、GUIDE、PLAN、OPTIMIZATION、
@@ -96,9 +98,11 @@ IMPROVEMENTS 類）皆為歷史設定文件，只在處理對應主題（TTS/Red
 - [x] P0 醫療安全 guardrails、Presenter mode、台語 TTS、WebGL/polling 修復（7 月前）
 
 ### 已知問題 / 待辦
-- [ ] **部署待辦**：使用者需在 Vercel 設 `VECTOR_STORE_ID`（ASSISTANT_ID 已廢棄）
-- [ ] 知識庫 repo 同步管線（使用者已選定方案：repo `knowledge/` 資料夾 → 部署時同步
-  到 vector store；尚未實作）
+- [x] ~~部署待辦~~：`VECTOR_STORE_ID` 已設定，production 於 2026-12-11 驗證恢復
+  （含紅旗攔截實測）
+- [x] ~~知識庫 repo 同步管線~~：已實作（`knowledge/` → production build 同步；混合模式：
+  39 個 legacy 舊檔不動、僅同檔名取代；真 API 實測通過 2026-12-11。待 merge 部署後
+  看 Vercel build log 確認 `sync-knowledge` 訊息）
 - [ ] 部分回答無 file_citation（confidence 顯示 medium 而非 high）— 觀察中，必要時改判準
 - [ ] **UI 改版待實測**：真實語音（桌機、手機 Google TTS、iOS）與真機 3D 效能需在 Vercel 預覽上確認
 - [ ] UI 改版待使用者決定：飲食查詢是否顯示 API 的 `detail` 說明、eGFR 未滿 18 歲的處理、是否加「自動朗讀／語速」設定
