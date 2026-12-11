@@ -1,6 +1,15 @@
 # 遷移計畫：api/chat.js 從 Assistants API → Responses API
 
-**日期**: 2026-11-19 ｜ **等級**: L（碰 api/ 與醫療資料流）｜ **狀態**: 待使用者確認
+**日期**: 2026-11-19 ｜ **等級**: L（碰 api/ 與醫療資料流）｜ **狀態**: 已實作（2026-12-11）
+
+## 實作結果（2026-12-11）
+- P1 ✅ vector store 仍在：`vs_69515da2e7708191bce1e96e76ddc22b`（39 檔，4.3MB）。
+- P2 ✅ `gpt-4o-mini` 仍可用，model 改為 env `OPENAI_MODEL`。
+- 煙霧測試 ✅：真 API 問 2 題——香蕉題 6.6s 完成、格式正確但 annotations=0
+  （confidence='medium'）；腹膜透析題 annotations=5、去重後 4、檔名來自真實知識庫
+  （confidence='high' 路徑成立）。紅旗/快取/速率限制由 62 個單元測試覆蓋。
+- 已知觀察：部分回答模型不輸出 file_citation → UI 顯示 medium 而非 high，先觀察。
+- 後續（使用者已選定）：knowledge/ repo 資料夾 → vector store 同步管線，另案實作。
 **根因**: OpenAI 於 2026-08-26 關閉 Assistants API，`/api/chat` 每次快取未命中都 503。
 
 ## 目標

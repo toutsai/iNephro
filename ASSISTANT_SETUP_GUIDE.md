@@ -1,5 +1,10 @@
 # 📘 iNephro Assistants API 設定指南
 
+> ⚠️ **本文件已過時（2026-12）**：OpenAI Assistants API 已於 2026-08-26 關閉，
+> 系統已遷移至 Responses API（見 `docs/claude/plans/2026-11-19-responses-api-migration.md`）。
+> 系統指示（instructions）的**正本**現在在 `api/_shared/instructions.js`；本文件
+> 僅保留作為知識庫內容規劃的歷史參考。
+
 > 本指南將教您如何建立專屬的腎臟科知識庫 AI Assistant
 
 ---

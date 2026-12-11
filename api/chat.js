@@ -9,6 +9,7 @@ import {
   methodNotAllowedResponse,
   parseJsonBody,
 } from './_shared/security.js';
+import { INSTRUCTIONS } from './_shared/instructions.js';
 
 const MAX_QUESTION_LENGTH = 800;
 const CACHE_TTL_SECONDS = 24 * 60 * 60;
@@ -145,12 +146,8 @@ export function getCacheTtlSeconds(question) {
     : CACHE_TTL_SECONDS;
 }
 
-export function getAssistantId() {
-  return process.env.ASSISTANT_ID || process.env.VITE_ASSISTANT_ID;
-}
-
-export async function retrieveRunStatus(client, threadId, runId) {
-  return client.beta.threads.runs.retrieve(runId, { thread_id: threadId });
+export function getVectorStoreId() {
+  return process.env.VECTOR_STORE_ID;
 }
 
 function createChatLogger(requestId) {
@@ -186,79 +183,76 @@ function serverTimingHeader(metrics) {
 }
 
 /**
- * 調用 Assistants API（穩定版 polling，快速間隔）
+ * 調用 Responses API（單次呼叫 + file_search 掛知識庫 vector store）
  */
-async function callAssistantAPI(question, apiKey, assistantId, log = () => {}, metrics = {}, deadlineAt = Infinity) {
+async function callResponsesAPI(question, apiKey, vectorStoreId, log = () => {}, metrics = {}, deadlineAtMs = Infinity) {
   const client = new OpenAI({ apiKey });
+  const model = process.env.OPENAI_MODEL || 'gpt-4o-mini';
 
-  // 1. 建立 Thread + 加入訊息 + 執行（合併減少延遲）
-  const thread = await timeAsync(metrics, 'create_thread_ms', () => client.beta.threads.create());
-  log('create_thread', { threadId: thread.id });
-  await timeAsync(metrics, 'create_message_ms', () => client.beta.threads.messages.create(thread.id, {
-    role: 'user',
-    content: question
-  }));
-  log('create_message', { threadId: thread.id });
-  const run = await timeAsync(metrics, 'create_run_ms', () => client.beta.threads.runs.create(thread.id, {
-    assistant_id: assistantId
-  }));
-  log('create_run', { threadId: thread.id, runId: run.id });
+  // deadline 用 AbortController 實作（Responses API 無 timeout 參數）
+  const timeoutMs = deadlineAtMs - nowMs();
+  if (timeoutMs <= 0) {
+    metrics.api_call_ms = 0;
+    log('response_deadline_exceeded', { model }, 'warn');
+    throw new Error('Response deadline exceeded');
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
 
-  // 2. 快速 polling（前 5 次 300ms，之後 800ms，最多 25 秒）
-  let attempts = 0;
-  const maxAttempts = 35;
-
-  const pollStartedAt = nowMs();
-  while (attempts < maxAttempts) {
-    const remainingMs = deadlineAt - nowMs();
-    if (remainingMs <= 0) {
-      metrics.poll_total_ms = nowMs() - pollStartedAt;
-      log('assistant_deadline_exceeded', { threadId: thread.id, runId: run.id, attempts }, 'warn');
-      throw new Error('Assistant response deadline exceeded');
+  let response;
+  try {
+    response = await timeAsync(metrics, 'api_call_ms', () => client.responses.create({
+      model,
+      instructions: INSTRUCTIONS,
+      input: question,
+      tools: [{ type: 'file_search', vector_store_ids: [vectorStoreId] }],
+    }, { signal: controller.signal }));
+  } catch (error) {
+    if (controller.signal.aborted) {
+      log('response_deadline_exceeded', { model }, 'warn');
+      throw new Error('Response deadline exceeded');
     }
-
-    const delay = Math.min(attempts < 5 ? 300 : 800, remainingMs);
-    await new Promise(resolve => setTimeout(resolve, delay));
-
-    const runStatus = await retrieveRunStatus(client, thread.id, run.id);
-    log('poll_run', { threadId: thread.id, runId: run.id, status: runStatus.status, attempts: attempts + 1 });
-
-    if (runStatus.status === 'completed') {
-      metrics.poll_total_ms = nowMs() - pollStartedAt;
-      const messages = await timeAsync(metrics, 'retrieve_messages_ms', () => client.beta.threads.messages.list(thread.id));
-      const assistantMessage = messages.data.find(
-        msg => msg.role === 'assistant' && msg.run_id === run.id
-      );
-      if (!assistantMessage) throw new Error('無法取得 Assistant 回覆');
-
-      const reply = assistantMessage.content[0].text.value;
-      const annotations = assistantMessage.content[0].text.annotations || [];
-      const confidence = annotations.length > 0 ? 'high' : 'medium';
-      log('retrieve_messages', {
-        threadId: thread.id,
-        runId: run.id,
-        messageCount: messages.data.length,
-        annotationCount: annotations.length,
-      });
-      return { reply, confidence, sources: annotations };
-    }
-
-    if (runStatus.status === 'failed' || runStatus.status === 'cancelled') {
-      log('run_terminal_failure', {
-        threadId: thread.id,
-        runId: run.id,
-        status: runStatus.status,
-        error: runStatus.last_error?.message || 'Unknown error',
-      }, 'warn');
-      throw new Error(`Run failed: ${runStatus.last_error?.message || 'Unknown error'}`);
-    }
-
-    attempts++;
+    throw error;
+  } finally {
+    clearTimeout(timer);
   }
 
-  metrics.poll_total_ms = nowMs() - pollStartedAt;
-  log('run_timeout', { threadId: thread.id, runId: run.id, attempts }, 'warn');
-  throw new Error('Run timeout');
+  if (response.status && response.status !== 'completed') {
+    log('response_terminal_failure', {
+      responseId: response.id,
+      status: response.status,
+      error: response.error?.message || 'Unknown error',
+    }, 'warn');
+    throw new Error(`Response ${response.status}: ${response.error?.message || 'Unknown error'}`);
+  }
+
+  // output[] 含 file_search_call 與 message 兩種 item；文字在 message.content[]（type=output_text）
+  const messageItem = (response.output || []).find(item => item.type === 'message');
+  const textContent = messageItem?.content?.find(part => part.type === 'output_text');
+  if (!textContent || typeof textContent.text !== 'string' || !textContent.text) {
+    throw new Error('無法取得 AI 回覆');
+  }
+
+  const reply = textContent.text;
+
+  // 引用在 annotations[]，元素 {type:'file_citation', file_id, filename, index}；
+  // 官方範例會重複，以 file_id+index 去重
+  const seenCitations = new Set();
+  const sources = [];
+  for (const annotation of textContent.annotations || []) {
+    const key = `${annotation.file_id}:${annotation.index}`;
+    if (seenCitations.has(key)) continue;
+    seenCitations.add(key);
+    sources.push(annotation);
+  }
+
+  const confidence = sources.length > 0 ? 'high' : 'medium';
+  log('response_parsed', {
+    responseId: response.id,
+    model,
+    annotationCount: sources.length,
+  });
+  return { reply, confidence, sources };
 }
 
 /**
@@ -399,9 +393,9 @@ export default async function handler(request) {
 
     // 5. 從環境變數取得設定（後端專用，不會暴露到前端）
     const OPENAI_KEY = process.env.OPENAI_API_KEY;
-    const ASSISTANT_ID = getAssistantId();
+    const VECTOR_STORE_ID = getVectorStoreId();
 
-    // 6. 調用 AI（僅 Assistants API；失敗時不降級為一般醫療建議）
+    // 6. 調用 AI（僅 Responses API + 知識庫；失敗時不降級為一般醫療建議）
     let result;
 
     try {
@@ -409,12 +403,12 @@ export default async function handler(request) {
         throw new Error('OpenAI API Key not configured');
       }
 
-      if (ASSISTANT_ID && ASSISTANT_ID.startsWith('asst_')) {
-        console.log('📚 使用 Assistants API');
-        result = await callAssistantAPI(
+      if (VECTOR_STORE_ID && VECTOR_STORE_ID.startsWith('vs_')) {
+        console.log('📚 使用 Responses API');
+        result = await callResponsesAPI(
           trimmedQuestion,
           OPENAI_KEY,
-          ASSISTANT_ID,
+          VECTOR_STORE_ID,
           log,
           metrics,
           requestStartedAt + ASSISTANT_RESPONSE_DEADLINE_MS
@@ -425,10 +419,10 @@ export default async function handler(request) {
           result.reply = `✓ *此回答基於專業知識庫*\n\n${result.reply}`;
         }
       } else {
-        throw new Error('Assistant ID not configured');
+        throw new Error('Vector store not configured');
       }
     } catch (error) {
-      console.warn('⚠️ Assistants API 失敗:', error.message);
+      console.warn('⚠️ Responses API 失敗:', error.message);
       metrics.total_ms = nowMs() - requestStartedAt;
       log('assistant_unavailable', { error: error.message, metrics }, 'warn');
       return jsonResponse({

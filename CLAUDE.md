@@ -2,7 +2,7 @@
 
 ## 專案概述
 - **用途**: 腎臟科病人衛教 AI 諮詢網站（台灣繁體中文）
-- **技術棧**: React 19 + Vite 7 + Three.js（3D 醫師）+ OpenAI Assistants API
+- **技術棧**: React 19 + Vite 7 + Three.js（3D 醫師）+ OpenAI Responses API（file_search 知識庫）
 - **部署**: Vercel Edge Functions + Upstash Redis 快取
 - **目標用戶**: 台灣腎臟病患者（多為年長者）→ 無障礙與大字體優先於視覺炫技
 - **紅線**: 不得改動醫療語意。衛教內容只能改呈現方式；醫療內容的增刪改一律先問使用者。
@@ -57,8 +57,9 @@
 | `src/hooks/` | useChat（對話+快取）, useSpeech（TTS+語音輸入）, useNutrition |
 | `src/utils/` | parseMessage, nutritionHelpers, egfrCalculator |
 | `src/test/` | Vitest 測試（apiSecurity, egfrCalculator, nutrition, parseMessage, useChat）|
-| `api/chat.js` | AI 端點（Assistants API + ChatGPT 降級 + Redis 快取 + 速率限制，**大檔**）|
+| `api/chat.js` | AI 端點（Responses API + file_search 知識庫 + Redis 快取 + 速率限制；失敗不降級，**大檔**）|
 | `api/_shared/security.js` | API 共用安全 helpers（P0 醫療安全 guardrails）|
+| `api/_shared/instructions.js` | AI 系統指示**正本**（醫療語意紅線：改動前必問使用者）|
 | `api/nutrition.js` | 營養查詢（2180 食物 + NKF 鉀分級）|
 | `api/warmup.js` / `api/tts-google.js` / `api/tts-taiwanese.js` | 快取預熱 cron / Google TTS / 台語 TTS |
 | `vercel.json` | 部署設定（CSP + 快取標頭 + cron）|
@@ -74,20 +75,24 @@ IMPROVEMENTS 類）皆為歷史設定文件，只在處理對應主題（TTS/Red
 - CSS 用 CSS Variables 管理亮/暗色主題；行動/平板斷點 1024px。
 - Vercel Edge Function 不穩定支援 `for await` streaming。
 - Chrome speechSynthesis 長文本可能不觸發 onend，需輪詢檢查。
-- Assistants API run polling 曾因平台超時出錯，`api/chat.js` 有專門處理，改前先看 git log。
+- OpenAI Assistants API 已於 2026-08-26 被官方關閉；chat 於 2026-12 遷移至 Responses API
+  （單次呼叫、無 polling，18 秒 deadline 用 AbortController）。模型由環境變數
+  `OPENAI_MODEL` 控制（預設 gpt-4o-mini）、知識庫由 `VECTOR_STORE_ID` 指定，皆設在
+  Vercel 後台。根目錄 ASSISTANT_* 等文件描述的是舊架構，已標過時。
 
 ## 目前狀態
-**最後更新**: 2026-07-06
+**最後更新**: 2026-12-11
 
 ### 近期已完成（詳細歷史見 git log 與 docs/claude/archive/）
-- [x] P0 醫療安全 guardrails + `api/_shared/security.js`（PR #46 前後）
-- [x] Presenter mode（特色主題展示，前景 modal 形式，PR #48–#50）
-- [x] WebGL Context Lost 修復、chat polling 平台超時修復
-- [x] 台語 TTS（`api/tts-taiwanese.js`）
-- [x] Claude 工作制度建立：`docs/claude/`（本次 session）
+- [x] **Responses API 遷移**（Assistants API 於 2026-08-26 被 OpenAI 關閉導致全站 503；
+  詳見 docs/claude/plans/2026-11-19-responses-api-migration.md。vector store 仍在：
+  `vs_69515da2e7708191bce1e96e76ddc22b`，39 個檔案）
+- [x] Claude 工作制度建立：`docs/claude/`
+- [x] P0 醫療安全 guardrails、Presenter mode、台語 TTS、WebGL/polling 修復（7 月前）
 
 ### 已知問題 / 待辦
-- [ ] 3D 模型表情有限（只有 mouthOpen + mouthSmile）— 考慮換新模型
-- [ ] 前端即時串流顯示（Vercel Edge 不支援 for-await streaming）
-- [ ] 用戶回饋機制（AI 回答讚/踩）
-- [ ] URL 路由（可書籤/分享主題）
+- [ ] **部署待辦**：使用者需在 Vercel 設 `VECTOR_STORE_ID`（ASSISTANT_ID 已廢棄）
+- [ ] 知識庫 repo 同步管線（使用者已選定方案：repo `knowledge/` 資料夾 → 部署時同步
+  到 vector store；尚未實作）
+- [ ] 部分回答無 file_citation（confidence 顯示 medium 而非 high）— 觀察中，必要時改判準
+- [ ] 3D 模型表情有限、前端串流、讚/踩回饋、URL 路由（舊待辦）
