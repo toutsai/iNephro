@@ -91,7 +91,8 @@ IMPROVEMENTS 類）皆為歷史設定文件，只在處理對應主題（TTS/Red
 - [x] P0 醫療安全 guardrails、Presenter mode、台語 TTS、WebGL/polling 修復（7 月前）
 
 ### 已知問題 / 待辦
-- [ ] **部署待辦**：使用者需在 Vercel 設 `VECTOR_STORE_ID`（ASSISTANT_ID 已廢棄）
+- [x] ~~部署待辦~~：`VECTOR_STORE_ID` 已設定，production 於 2026-12-11 驗證恢復
+  （含紅旗攔截實測）
 - [ ] 知識庫 repo 同步管線（使用者已選定方案：repo `knowledge/` 資料夾 → 部署時同步
   到 vector store；尚未實作）
 - [ ] 部分回答無 file_citation（confidence 顯示 medium 而非 high）— 觀察中，必要時改判準
