@@ -7,6 +7,9 @@ export const parseMessage = (rawText) => {
 
   content = content.replace(/【[^】]*source[^】]*】/g, '');
   content = content.replace(/\[[^\]]*source[^\]]*\]/g, '');
+  // Responses API 行內引用標記（含 †，如【4:2†透析衛教.pdf】）；† 不會出現在正常醫療文字
+  content = content.replace(/【[^】]*†[^】]*】/g, '');
+  content = content.replace(/\[[^\]]*†[^\]]*\]/g, '');
 
   let suggestions = [];
 

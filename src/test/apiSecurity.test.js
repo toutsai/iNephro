@@ -1,44 +1,54 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
-import chatHandler, { getAssistantId, getCacheTtlSeconds, retrieveRunStatus } from '../../api/chat.js';
+import chatHandler, { getVectorStoreId, getCacheTtlSeconds } from '../../api/chat.js';
 import nutritionHandler from '../../api/nutrition.js';
 import ttsGoogleHandler from '../../api/tts-google.js';
 
-const assistantMock = vi.hoisted(() => ({
+const responsesMock = vi.hoisted(() => ({
   reply: '這是知識庫測試回覆。',
-  annotations: [{ type: 'file_citation', text: 'citation' }],
+  // 官方範例的引用會重複：兩筆相同 file_id+index，去重後 sources 應只剩 1 筆
+  annotations: [
+    { type: 'file_citation', file_id: 'file_test', filename: 'ckd-guide.pdf', index: 42 },
+    { type: 'file_citation', file_id: 'file_test', filename: 'ckd-guide.pdf', index: 42 },
+  ],
   status: 'completed',
-  lastError: null,
+  error: null,
+  hang: false,
+  lastParams: null,
 }));
 
 vi.mock('openai', () => ({
   default: vi.fn(function OpenAI() {
     return {
-      beta: {
-        threads: {
-          create: vi.fn(async () => ({ id: 'thread_test' })),
-          messages: {
-            create: vi.fn(async () => ({ id: 'message_test' })),
-            list: vi.fn(async () => ({
-              data: [{
+      responses: {
+        create: vi.fn((params, options = {}) => new Promise((resolve, reject) => {
+          responsesMock.lastParams = params;
+          const abort = () => reject(new Error('Request was aborted.'));
+          if (options.signal?.aborted) {
+            abort();
+            return;
+          }
+          if (responsesMock.hang) {
+            options.signal?.addEventListener('abort', abort);
+            return;
+          }
+          resolve({
+            id: 'resp_test',
+            status: responsesMock.status,
+            error: responsesMock.error,
+            output: [
+              { type: 'file_search_call', id: 'fs_test', status: 'completed' },
+              {
+                type: 'message',
                 role: 'assistant',
-                run_id: 'run_test',
                 content: [{
-                  text: {
-                    value: assistantMock.reply,
-                    annotations: assistantMock.annotations,
-                  },
+                  type: 'output_text',
+                  text: responsesMock.reply,
+                  annotations: responsesMock.annotations,
                 }],
-              }],
-            })),
-          },
-          runs: {
-            create: vi.fn(async () => ({ id: 'run_test' })),
-            retrieve: vi.fn(async () => ({
-              status: assistantMock.status,
-              last_error: assistantMock.lastError,
-            })),
-          },
-        },
+              },
+            ],
+          });
+        })),
       },
     };
   }),
@@ -49,39 +59,53 @@ afterEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
   vi.useRealTimers();
-  assistantMock.reply = '這是知識庫測試回覆。';
-  assistantMock.annotations = [{ type: 'file_citation', text: 'citation' }];
-  assistantMock.status = 'completed';
-  assistantMock.lastError = null;
+  responsesMock.reply = '這是知識庫測試回覆。';
+  responsesMock.annotations = [
+    { type: 'file_citation', file_id: 'file_test', filename: 'ckd-guide.pdf', index: 42 },
+    { type: 'file_citation', file_id: 'file_test', filename: 'ckd-guide.pdf', index: 42 },
+  ];
+  responsesMock.status = 'completed';
+  responsesMock.error = null;
+  responsesMock.hang = false;
+  responsesMock.lastParams = null;
 });
 
 describe('chat API safety guards', () => {
-  it('supports the legacy VITE_ASSISTANT_ID deployment variable', () => {
-    vi.stubEnv('VITE_ASSISTANT_ID', 'asst_legacy');
+  it('reads the vector store id from VECTOR_STORE_ID', () => {
+    vi.stubEnv('VECTOR_STORE_ID', 'vs_test');
 
-    expect(getAssistantId()).toBe('asst_legacy');
+    expect(getVectorStoreId()).toBe('vs_test');
   });
 
-  it('prefers ASSISTANT_ID over the legacy VITE_ASSISTANT_ID variable', () => {
-    vi.stubEnv('ASSISTANT_ID', 'asst_server');
-    vi.stubEnv('VITE_ASSISTANT_ID', 'asst_legacy');
+  it('returns 503 when no vector store is configured', async () => {
+    vi.stubEnv('OPENAI_API_KEY', 'sk-test');
 
-    expect(getAssistantId()).toBe('asst_server');
+    const response = await chatHandler(new Request('https://i-nephro.vercel.app/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', origin: 'https://i-nephro.vercel.app' },
+      body: JSON.stringify({ question: '腎臟病可以吃什麼水果？' }),
+    }));
+    const body = await response.json();
+
+    expect(response.status).toBe(503);
+    expect(body.error).toBe('Knowledge base unavailable');
+    expect(body.reply).toContain('知識庫服務暫時無法回覆');
   });
 
-  it('retrieves Assistant runs with the current OpenAI SDK parameter order', async () => {
-    const retrieve = vi.fn(async () => ({ status: 'completed' }));
-    const client = {
-      beta: {
-        threads: {
-          runs: { retrieve },
-        },
-      },
-    };
+  it('returns 503 when the configured id is not a vector store id', async () => {
+    vi.stubEnv('OPENAI_API_KEY', 'sk-test');
+    vi.stubEnv('VECTOR_STORE_ID', 'asst_legacy');
 
-    await retrieveRunStatus(client, 'thread_123', 'run_456');
+    const response = await chatHandler(new Request('https://i-nephro.vercel.app/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', origin: 'https://i-nephro.vercel.app' },
+      body: JSON.stringify({ question: '腎臟病可以吃什麼水果？' }),
+    }));
+    const body = await response.json();
 
-    expect(retrieve).toHaveBeenCalledWith('run_456', { thread_id: 'thread_123' });
+    expect(response.status).toBe(503);
+    expect(body.error).toBe('Knowledge base unavailable');
+    expect(body.reply).toContain('知識庫服務暫時無法回覆');
   });
 
   it('keeps hot nephrology topics cached longer than one-off questions', () => {
@@ -206,7 +230,7 @@ describe('chat API smoke coverage', () => {
     ['peritoneal dialysis topic', '請說明腹膜透析的原理、優缺點、操作方式與居家照護注意事項。'],
   ])('returns a knowledge-base response for %s', async (_caseName, question) => {
     vi.stubEnv('OPENAI_API_KEY', 'sk-test');
-    vi.stubEnv('ASSISTANT_ID', 'asst_test');
+    vi.stubEnv('VECTOR_STORE_ID', 'vs_test');
 
     const response = await postChat(question);
     const body = await response.json();
@@ -219,9 +243,53 @@ describe('chat API smoke coverage', () => {
     expect(response.headers.get('Server-Timing')).toContain('total_ms');
   });
 
+  it('returns 503 when the Responses API reports a non-completed status', async () => {
+    vi.stubEnv('OPENAI_API_KEY', 'sk-test');
+    vi.stubEnv('VECTOR_STORE_ID', 'vs_test');
+    responsesMock.status = 'failed';
+
+    const response = await postChat('腎臟病可以吃楊桃嗎？');
+    const body = await response.json();
+
+    expect(response.status).toBe(503);
+    expect(body.error).toBe('Knowledge base unavailable');
+    expect(body.reply).toContain('知識庫服務暫時無法回覆');
+  });
+
+  it('returns medium confidence without the knowledge-base prefix when there are no citations', async () => {
+    vi.stubEnv('OPENAI_API_KEY', 'sk-test');
+    vi.stubEnv('VECTOR_STORE_ID', 'vs_test');
+    responsesMock.annotations = [];
+
+    const response = await postChat('腎臟病飲食要注意什麼調味料？');
+    const body = await response.json();
+
+    expect(response.status).toBe(200);
+    expect(body.confidence).toBe('medium');
+    expect(body.sources).toHaveLength(0);
+    expect(body.reply).toBe('這是知識庫測試回覆。');
+    expect(body.reply).not.toContain('✓');
+  });
+
+  it('sends model, instructions and the vector store to the Responses API', async () => {
+    vi.stubEnv('OPENAI_API_KEY', 'sk-test');
+    vi.stubEnv('VECTOR_STORE_ID', 'vs_test');
+
+    const response = await postChat('腎臟病患者的水分攝取建議？');
+
+    expect(response.status).toBe(200);
+    const params = responsesMock.lastParams;
+    expect(params.model).toBe('gpt-4o-mini');
+    expect(typeof params.instructions).toBe('string');
+    expect(params.instructions.length).toBeGreaterThan(0);
+    expect(params.tools).toHaveLength(1);
+    expect(params.tools[0].type).toBe('file_search');
+    expect(params.tools[0].vector_store_ids).toEqual(['vs_test']);
+  });
+
   it('keeps red-flag questions on the safety path', async () => {
     vi.stubEnv('OPENAI_API_KEY', 'sk-test');
-    vi.stubEnv('ASSISTANT_ID', 'asst_test');
+    vi.stubEnv('VECTOR_STORE_ID', 'vs_test');
 
     const response = await postChat('我胸痛喘不過氣');
     const body = await response.json();
@@ -233,11 +301,11 @@ describe('chat API smoke coverage', () => {
     expect(body.reply).toContain('119');
   });
 
-  it('returns JSON before the platform times out when Assistant polling is too slow', async () => {
+  it('returns JSON before the platform times out when the Responses API is too slow', async () => {
     vi.useFakeTimers();
     vi.stubEnv('OPENAI_API_KEY', 'sk-test');
-    vi.stubEnv('ASSISTANT_ID', 'asst_test');
-    assistantMock.status = 'queued';
+    vi.stubEnv('VECTOR_STORE_ID', 'vs_test');
+    responsesMock.hang = true;
 
     const responsePromise = postChat('請說明慢性腎臟病(CKD)的五個分期是什麼？');
     await vi.advanceTimersByTimeAsync(19_000);
@@ -248,7 +316,7 @@ describe('chat API smoke coverage', () => {
     expect(response.status).toBe(503);
     expect(body.error).toBe('Knowledge base unavailable');
     expect(body.reply).toContain('知識庫服務暫時無法回覆');
-    expect(response.headers.get('Server-Timing')).toContain('poll_total_ms');
+    expect(response.headers.get('Server-Timing')).toContain('api_call_ms');
   });
 });
 
