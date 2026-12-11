@@ -143,7 +143,7 @@
 - [x] 互動元素皆為 `<button>`／`<a>`／`<input>`，圖示鈕有 `aria-label`，輸入框有 label。
 - [x] 1440×900、1024×768、390×844 截圖無裁切、重疊、水平捲軸；字體「特大」時亦同。
 
-驗證方式：`npx vite build`、`npx vitest run`（96 個測試）、Playwright 以假的 `speechSynthesis` 跑互動流程（桌機 1440×900、手機 390×844 各 29 項檢查）、8 組視窗／主題／字級截圖、對比驗算腳本。
+驗證方式：`npx vite build`、`npx vitest run`（合併 master 後共 108 個測試）、Playwright 以假的 `speechSynthesis` 跑互動流程（桌機 1440×900、手機 390×844 各 29 項檢查）、8 組視窗／主題／字級截圖、對比驗算腳本。
 
 ## 覆核結果（fresh-context agent，push 前）
 覆核者在 `dist` 上用假的語音引擎重現問題；以下已修正並補測試／重跑瀏覽器檢查：

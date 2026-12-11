@@ -1153,7 +1153,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     gap: 8px;
     padding: 0;
   }
-  .brand--inline .brand-name { font-size: 1.3rem; }
+  .brand--inline .brand-name { font-size: 1.4rem; } /* 不小於改版前手機標題（1.4rem）*/
   .brand--inline .brand-sub { font-size: 0.84rem; }
 
   .mobile-settings { position: relative; }
