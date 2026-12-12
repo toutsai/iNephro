@@ -168,7 +168,7 @@
 | 編號 | 衛教文件中的敘述（摘句） | 出處 | 取得程度 | 原文依據 |
 |---|---|---|---|---|
 | 121 | 呼吸喘、胸痛、意識改變；尿量驟減、嚴重水腫、持續嘔吐；肌酸酐急遽上升 → 立刻就醫（鉀離子一項已依醫師決定 2026-12-12 改寫，見第 121a 列） | 來源為系統指示 `api/_shared/instructions.js`（計畫書「病人安全規則」規定必列）；非文獻。文獻面的旁證見第 38、39、42、123 列。「變得嗜睡、混亂、叫不太醒」是對「意識改變」的白話說明，非文獻原句 | — | （系統指示原文：「呼吸喘、胸痛、意識改變」「尿量驟減、嚴重水腫、持續嘔吐」「鉀離子 >6.0、肌酸酐急遽上升」） |
-| 121a | 立刻就醫：鉀離子 6.5 mEq/L（mmol/L）以上；或 6.0–6.4，而且身體不舒服，或醫師說腎功能突然變差（急性腎損傷）。當天聯絡醫師（洗腎的人聯絡透析室）：鉀離子 6.0–6.4、沒有不舒服、是例行抽血意外發現，依醫師安排在 24 小時內複驗，不要自己判斷不用處理 | 文獻 2，KDIGO 2024 CKD 指引 Table 28（3.11.3）（醫師決定 2026-12-12：採 KDIGO 2024 Table 28；與 `api/_shared/instructions.js` 的 >6.0 不同，待使用者決定是否同步修改系統指示） | 全文 | Table 28："Moderate K+ 6.0–6.4 mmol/l"：Clinically unwell or AKI →"Assess and treat in hospital"；Unexpected result →"Repeat within 24 hours"；"Severe K+ ≥6.5 mmol/l"："Take immediate action to assess and treat. Assessment will include blood testing and electrocardiogram monitoring" |
+| 121a | 立刻就醫：鉀離子 6.5 mEq/L（mmol/L）以上；或 6.0–6.4，而且身體不舒服，或醫師說腎功能突然變差（急性腎損傷）。當天聯絡醫師（洗腎的人聯絡透析室）：鉀離子 6.0–6.4、沒有不舒服、是例行抽血意外發現，依醫師安排在 24 小時內複驗，不要自己判斷不用處理 | 文獻 2，KDIGO 2024 CKD 指引 Table 28（3.11.3）（醫師決定 2026-12-12：採 KDIGO 2024 Table 28；與 `api/_shared/instructions.js` 的 >6.0 不同；系統指示已於 2026-12-12 經使用者同意同步改為 KDIGO 2024 Table 28 的分級） | 全文 | Table 28："Moderate K+ 6.0–6.4 mmol/l"：Clinically unwell or AKI →"Assess and treat in hospital"；Unexpected result →"Repeat within 24 hours"；"Severe K+ ≥6.5 mmol/l"："Take immediate action to assess and treat. Assessment will include blood testing and electrocardiogram monitoring" |
 | 122 | 鉀離子單位寫 mEq/L（mmol/L） | 依計畫書「檢驗單位用台灣常見單位」加註；門檻數字見第 121a 列（KDIGO 2024 Table 28 原文單位為 mmol/l） | — | — |
 | 123 | 半天以上完全沒有尿 | 文獻 1，Table 2（第 3 期） | 全文 | "Anuria for ≥12 hours" |
 | 124 | 高風險者定義：年紀大、CKD、糖尿病、慢性心臟病、曾有 AKI | 文獻 7，Table 2 | 全文 | "Old age; Previous acute kidney injury; Chronic kidney disease; Diabetes; Chronic heart disease" |
@@ -358,7 +358,7 @@
 
 | 位置 | 原寫法 | 新寫法 | 依據 |
 |---|---|---|---|
-| 立刻就醫節，第 5 條（第 121a 列）〔D1〕 | 抽血報告鉀離子高於 6.0 mEq/L（mmol/L） | 抽血報告鉀離子 6.5 mEq/L（mmol/L）以上；或 6.0–6.4，而且身體不舒服，或醫師說腎功能突然變差（急性腎損傷） | 醫師決定 2026-12-12：採 KDIGO 2024 Table 28（文獻 2，3.11.3）。與 `api/_shared/instructions.js` 的 >6.0 不同，待使用者決定是否同步修改系統指示 |
+| 立刻就醫節，第 5 條（第 121a 列）〔D1〕 | 抽血報告鉀離子高於 6.0 mEq/L（mmol/L） | 抽血報告鉀離子 6.5 mEq/L（mmol/L）以上；或 6.0–6.4，而且身體不舒服，或醫師說腎功能突然變差（急性腎損傷） | 醫師決定 2026-12-12：採 KDIGO 2024 Table 28（文獻 2，3.11.3）。與 `api/_shared/instructions.js` 的 >6.0 不同；系統指示已於 2026-12-12 經使用者同意同步改為 KDIGO 2024 Table 28 的分級 |
 | 立刻就醫節，清單後新增一段（第 121a 列）〔D1〕 | （無） | 鉀離子 6.0–6.4、沒有不舒服、是例行抽血意外發現時，請當天聯絡醫師（洗腎的人聯絡透析室），依醫師安排在 24 小時內複驗，不要自己判斷不用處理 | 同上（Unexpected result →"Repeat within 24 hours"）。本文件沒有對照表有出處的高血鉀症狀，「不舒服」不另加舉例 |
 | 立刻就醫節開頭 | 有下列任何一種情況，請立刻就醫或到急診，不要等到下次回診： | 有下列任何一種情況，請立刻就醫或到急診： | 為控制字數精簡措辭，意思不變 |
 | 立刻就醫節「本節依據」 | 文獻 1、7、13 | 文獻 1、2、7、13 | 新增 KDIGO 2024（文獻 2，原已在參考文獻中） |

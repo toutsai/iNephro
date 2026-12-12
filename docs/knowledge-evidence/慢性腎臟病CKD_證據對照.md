@@ -144,7 +144,7 @@
 
 ### 七、什麼時候要立刻就醫
 
-系統指示（`api/_shared/instructions.js`）要求的 8 項全部列入：呼吸喘、胸痛、意識改變、尿量驟減、嚴重水腫、持續嘔吐、鉀離子 >6.0、肌酸酐急遽上升。查核時逐項比對，文件 8 項齊全、寫法與系統指示一致。〔2026-12-12 醫師決定：鉀離子一項改採 KDIGO 2024 Table 28（見 E94），與系統指示的 >6.0 不同，待使用者決定是否同步修改系統指示。〕
+系統指示（`api/_shared/instructions.js`）要求的 8 項全部列入：呼吸喘、胸痛、意識改變、尿量驟減、嚴重水腫、持續嘔吐、鉀離子 >6.0、肌酸酐急遽上升。查核時逐項比對，文件 8 項齊全、寫法與系統指示一致。〔2026-12-12 醫師決定：鉀離子一項改採 KDIGO 2024 Table 28（見 E94），與系統指示的 >6.0 不同；系統指示已於 2026-12-12 經使用者同意同步改為 KDIGO 2024 Table 28 的分級。〕
 
 | 編號 | 衛教文件中的敘述（摘句） | 出處 | 取得程度 | 原文依據 |
 |---|---|---|---|---|
@@ -154,7 +154,7 @@
 | E91 | 尿量突然明顯減少 | 文獻 5，Clinical Presentation、Referral | 全文 | "decreased urine output"；轉介適應症含 "acute kidney injury" |
 | E92 | 嚴重水腫 | 文獻 5；文獻 1，Table 41 | 全文；全文 | "peripheral edema"；"volume overload ... refractory to medical management"／"Inability to control volume status or blood pressure" |
 | E93 | 持續嘔吐、吃不下、喝不下 | 文獻 5，Clinical Presentation、Timing of KRT | 全文 | "nausea, vomiting"；"Signs of volume depletion may reflect poor oral intake, vomiting, diarrhea, or overdiuresis" |
-| E94 | 立刻就醫：鉀離子 6.5 mEq/L（mmol/L）以上；或 6.0–6.4，而且身體不舒服，或醫師說腎功能突然變差（急性腎損傷）；高血鉀影響心臟跳動、可能致命。當天聯絡醫師（洗腎的人聯絡透析室）：鉀離子 6.0–6.4、沒有不舒服、是例行抽血意外發現，依醫師安排在 24 小時內複驗，不要自己判斷不用處理 | 文獻 1，KDIGO 2024 CKD 指引 Table 28（3.11.3）（醫師決定 2026-12-12：採 KDIGO 2024 Table 28；與 `api/_shared/instructions.js` 的 >6.0 不同，待使用者決定是否同步修改系統指示）；「可能致命」：文獻 24，摘要 | 全文；全文 | Table 28："Moderate K+ 6.0–6.4 mmol/l"：Clinically unwell or AKI →"Assess and treat in hospital"；Unexpected result →"Repeat within 24 hours"；"Severe K+ ≥6.5 mmol/l"："Take immediate action to assess and treat. Assessment will include blood testing and electrocardiogram monitoring"／文獻 24："The toxic effects of hyperkalemia on the cardiac conduction system are potentially lethal." |
+| E94 | 立刻就醫：鉀離子 6.5 mEq/L（mmol/L）以上；或 6.0–6.4，而且身體不舒服，或醫師說腎功能突然變差（急性腎損傷）；高血鉀影響心臟跳動、可能致命。當天聯絡醫師（洗腎的人聯絡透析室）：鉀離子 6.0–6.4、沒有不舒服、是例行抽血意外發現，依醫師安排在 24 小時內複驗，不要自己判斷不用處理 | 文獻 1，KDIGO 2024 CKD 指引 Table 28（3.11.3）（醫師決定 2026-12-12：採 KDIGO 2024 Table 28；與 `api/_shared/instructions.js` 的 >6.0 不同；系統指示已於 2026-12-12 經使用者同意同步改為 KDIGO 2024 Table 28 的分級）；「可能致命」：文獻 24，摘要 | 全文；全文 | Table 28："Moderate K+ 6.0–6.4 mmol/l"：Clinically unwell or AKI →"Assess and treat in hospital"；Unexpected result →"Repeat within 24 hours"；"Severe K+ ≥6.5 mmol/l"："Take immediate action to assess and treat. Assessment will include blood testing and electrocardiogram monitoring"／文獻 24："The toxic effects of hyperkalemia on the cardiac conduction system are potentially lethal." |
 | E95 | 肌酸酐短時間內急遽上升，可能是急性腎損傷 | 文獻 5，Referral；文獻 3，RAASi 段 | 全文；全文 | 轉介適應症："acute kidney injury, and rapid CKD progression"／"if the SCr increases by 30% or more from baseline, acute kidney injury (AKI) should be investigated" |
 | E96 | 為何緊急：水分毒素排不出去→肺積水、心包膜發炎、意識障礙、危險的高血鉀，有時需緊急透析 | 文獻 5，Timing of KRT；文獻 1，Table 41 | 全文；全文 | "Urgent indications include encephalopathy, pericarditis, and pleuritis due to severe uremia."；"electrolyte abnormalities (eg, hyperkalemia or metabolic acidosis), or volume overload (eg, pulmonary or lower extremity edema)"／"Symptoms or signs attributable to kidney failure (e.g., neurological signs and symptoms attributable to uremia, pericarditis ...)" |
 | E97 | 生病脫水（嚴重腹瀉、嘔吐、吃不下）時腎功能容易受傷，盡早聯絡醫療團隊 | 文獻 3，Prevention of AKI；文獻 5，Clinical Presentation | 全文；全文 | "acute dehydrating illness that could lead to hypotension, hypoglycemia, AKI, or diabetic ketoacidosis"／"poor oral intake, vomiting, diarrhea" |
@@ -324,7 +324,7 @@
 | 日常節「蛋白質不要過量」（E70–E72）〔D3〕 | ……約 0.8 公克；避免超過 1.3 公克。要不要比 0.8 公克更低，不同指引建議不同，限制太嚴格可能營養不良；年紀大……；請由醫師和營養師決定 | ……約 0.8 公克；避免超過 1.3 公克。有腎衰竭風險、願意也能配合的人，醫師可能在密切監督下考慮極低蛋白飲食（每公斤 0.3–0.4 公克）加必需胺基酸或酮酸類似物（合計最多 0.6 公克）；代謝不穩定時不適合低蛋白飲食；年紀大……；限制太嚴可能營養不良，由醫師和營養師決定 | 醫師決定 2026-12-12：KDIGO 與 KDOQI 不一致時以較新者為主，相近時以 KDIGO 為主；文獻 1 Rec 3.3.1.1、PP 3.3.1.1、3.3.1.2、3.3.1.3、3.3.1.5（KDIGO 2024 新於 KDOQI 2020，以 KDIGO 為主） |
 | 日常節「本節依據」 | 文獻 1、3、5、7、9、10、18、19、20、21、22、25 | 文獻 1、3、5、7、9、10、18、19、20、21、22 | 原文獻 25（KDOQI 2020）只用於 E72 的「不同指引建議不同」，該句刪除後不再引用，已自參考文獻移除 |
 | 治療節「本節依據」 | ……22、23 | ……22、23、25、26 | 新增文獻 25、26（D2） |
-| 立刻就醫節（E94）〔D1〕 | 抽血報告鉀離子高於 6.0 mEq/L（也寫作 mmol/L）。高血鉀會影響心臟跳動，可能致命，需要立刻處理 | 鉀離子 6.5 mEq/L（mmol/L）以上；或 6.0–6.4，而且身體不舒服，或醫師說腎功能突然變差（急性腎損傷）→立刻就醫。另加一段：6.0–6.4、沒有不舒服、例行抽血意外發現→當天聯絡醫師（洗腎的人聯絡透析室），依醫師安排在 24 小時內複驗，不要自己判斷不用處理 | 醫師決定 2026-12-12：採 KDIGO 2024 Table 28（文獻 1，3.11.3）。與 `api/_shared/instructions.js` 的 >6.0 不同，待使用者決定是否同步修改系統指示。本文件沒有對照表有出處的高血鉀症狀，所以「不舒服」不另加舉例 |
+| 立刻就醫節（E94）〔D1〕 | 抽血報告鉀離子高於 6.0 mEq/L（也寫作 mmol/L）。高血鉀會影響心臟跳動，可能致命，需要立刻處理 | 鉀離子 6.5 mEq/L（mmol/L）以上；或 6.0–6.4，而且身體不舒服，或醫師說腎功能突然變差（急性腎損傷）→立刻就醫。另加一段：6.0–6.4、沒有不舒服、例行抽血意外發現→當天聯絡醫師（洗腎的人聯絡透析室），依醫師安排在 24 小時內複驗，不要自己判斷不用處理 | 醫師決定 2026-12-12：採 KDIGO 2024 Table 28（文獻 1，3.11.3）。與 `api/_shared/instructions.js` 的 >6.0 不同；系統指示已於 2026-12-12 經使用者同意同步改為 KDIGO 2024 Table 28 的分級。本文件沒有對照表有出處的高血鉀症狀，所以「不舒服」不另加舉例 |
 | 參考文獻 | 25. KDOQI 2020 營養指引（PMID 32829751） | 刪除；新增 25. Jones DW 等，2025 AHA/ACC 高血壓指引，Hypertension 2025;82(10):e212-e316，PMID 40811516，DOI 10.1161/HYP.0000000000000249；26. Stambolliu E 等，Clin Hypertens 2026;32:e32，PMID 42422469，DOI 10.5646/ch.2026.32.e32 | 兩篇都以 get_article_metadata 核對書目。文獻 25 在 PubMed 標示有 3 則更正（PMID 41259465、41984986、42160500，未讀到內容）；PMC 無全文，只讀到摘要（摘要沒有數值），130 的目標經文獻 26（PMC13341566 全文）轉述，另有指引作者的案例文章（Cameron 等，PMID 41204807，PMC 全文）寫 "a goal of < 130/80 mmHg for most adults"（未列入參考文獻） |
 
 說明：

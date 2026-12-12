@@ -301,6 +301,29 @@ describe('chat API smoke coverage', () => {
     expect(body.reply).toContain('119');
   });
 
+  it('answers hyperkalemia questions from the knowledge base instead of the red-flag shortcut', async () => {
+    // 2026-12-12 使用者決定：血鉀依 KDIGO 2024 分級處理，「高血鉀」不再一律攔截
+    vi.stubEnv('OPENAI_API_KEY', 'sk-test');
+    vi.stubEnv('VECTOR_STORE_ID', 'vs_test');
+
+    const response = await postChat('高血鉀有什麼症狀？需要注意什麼？');
+    const body = await response.json();
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get('X-Safety-Guard')).toBeNull();
+    expect(body.confidence).not.toBe('safety');
+    expect(responsesMock.lastParams.tools[0].type).toBe('file_search');
+  });
+
+  it('still routes potassium questions with red-flag symptoms to the safety path', async () => {
+    vi.stubEnv('OPENAI_API_KEY', 'sk-test');
+    vi.stubEnv('VECTOR_STORE_ID', 'vs_test');
+
+    const response = await postChat('高血鉀而且心悸怎麼辦？');
+
+    expect(response.headers.get('X-Safety-Guard')).toBe('red-flag');
+  });
+
   it('returns JSON before the platform times out when the Responses API is too slow', async () => {
     vi.useFakeTimers();
     vi.stubEnv('OPENAI_API_KEY', 'sk-test');
