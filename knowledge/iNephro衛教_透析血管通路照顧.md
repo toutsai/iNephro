@@ -163,7 +163,7 @@
 
 （本節依據：文獻 2、3、4、5、12、19、20）
 
-## 透析血管通路照顧參考文獻
+## 參考文獻
 
 1. Lok CE, Huber TS, Lee T, Shenoy S, Yevzlin AS, Abreo K, et al; National Kidney Foundation. KDOQI Clinical Practice Guideline for Vascular Access: 2019 Update. Am J Kidney Dis. 2020;75(4 Suppl 2):S1-S164. PMID: 32778223. DOI: 10.1053/j.ajkd.2019.12.001.（勘誤：Am J Kidney Dis. 2021;77(4):551. PMID: 33752805）
 2. Lee HS, Kim SG. A Korean perspective on the 2019 Kidney Disease Outcomes Quality Initiative guidelines for vascular access: what has changed and what should be changed in practice? Kidney Res Clin Pract. 2021;40(1):29-39. PMID: 33653020. DOI: 10.23876/j.krcp.20.144.

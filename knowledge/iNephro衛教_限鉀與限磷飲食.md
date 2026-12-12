@@ -405,7 +405,7 @@
 
 （本節依據：文獻 2、5、7、8、10、14、15、16、22、24）
 
-## 限鉀飲食與限磷飲食參考文獻
+## 參考文獻
 
 1. Ikizler TA, Burrowes JD, Byham-Gray LD, Campbell KL, Carrero JJ, Chan W, et al. KDOQI Clinical Practice Guideline for Nutrition in CKD: 2020 Update. Am J Kidney Dis. 2020;76(3 Suppl 1):S1-S107. PMID: 32829751. DOI: 10.1053/j.ajkd.2020.05.006
 2. Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group. KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int. 2024;105(4S):S117-S314. PMID: 38490803. DOI: 10.1016/j.kint.2023.10.018
