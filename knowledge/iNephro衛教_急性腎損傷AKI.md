@@ -24,7 +24,7 @@
 - 急性腎臟病（AKD）：腎功能或構造的異常持續 3 個月以內。急性腎損傷之後還沒完全恢復的這段時間，就屬於急性腎臟病。
 - 慢性腎臟病（CKD）：腎功能或構造的異常持續超過 3 個月。
 
-（本節依據：文獻 1、3、4、5、7、23、24）
+（本節依據：文獻 1、2、3、4、5、7、23、24）
 
 ## 急性腎損傷的常見原因
 
@@ -76,7 +76,7 @@ KDIGO 指引把急性腎損傷的原因分成「誘發事件」和「本身容�
 
 所以指引建議，對高風險的人要用抽血（肌酸酐）和尿量來偵測急性腎損傷。
 
-（本節依據：文獻 1、2、3、23、24、25）
+（本節依據：文獻 1、3、23、24、25）
 
 ## 急性腎損傷怎麼檢查與診斷
 
@@ -118,7 +118,7 @@ KDIGO 指引把急性腎損傷的原因分成「誘發事件」和「本身容�
 5. **營養**：KDIGO 指引不建議為了避免或延後透析而刻意限制蛋白質，並建議優先經由腸胃道給予營養。台灣急性腎損傷工作小組的共識也指出，營養狀況指標較好和死亡率較低有關。
 6. **透析（洗腎）的時機**：當水分、電解質或酸鹼失衡危及生命時，例如嚴重高血鉀、嚴重酸中毒、肺水腫或尿毒併發症，需要緊急透析。決定是否透析，不是只看單一次的尿素氮或肌酸酐數字，而是看整體病情和變化趨勢，並考量恢復的可能與病人意願。在沒有上述緊急狀況時，針對加護病房重症病人的隨機試驗統合分析顯示，提早開始透析並沒有降低死亡率，反而增加低血壓、心律不整、感染等不良事件。許多（但不是全部）需要透析的病人，腎功能之後會恢復到不必長期透析，恢復足夠時就可以停止。
 
-（本節依據：文獻 1、2、3、6、12、16、21、24）
+（本節依據：文獻 1、3、6、12、16、21、24）
 
 ## 急性腎損傷的日常生活須知
 
@@ -143,25 +143,25 @@ KDIGO 指引把急性腎損傷的原因分成「誘發事件」和「本身容�
 - **止痛藥**：不必要的 NSAID 類止痛藥應該避免。需要止痛時，請先問醫師或藥師哪一種適合您。
 - **成藥與草藥**：回診時請把所有正在使用的藥告訴醫師，包含成藥和草藥。
 - **生病脫水時的用藥**：國際專家共識列出幾類在生病、體液不足時可能需要暫停的藥：ACEI／ARB 類降血壓藥、利尿劑、NSAID、SGLT2 抑制劑（排糖藥）、二甲雙胍類降血糖藥（metformin），並建議症狀好轉、恢復正常吃喝後 24 到 48 小時內恢復用藥。但目前沒有足夠研究證明這樣做能預防急性腎損傷，專家意見也不一致。所以請不要自己停藥，請事先問醫師：「生病吃不下、拉肚子時，我哪些藥要先暫停？什麼時候恢復？」
-- **降血壓藥何時恢復**：住院期間暫停的 ACEI／ARB 類降血壓藥，出院後何時恢復，目前專家沒有共識，請和您的醫師討論利弊。
+- **降血壓藥何時恢復**：住院期間暫停的 ACEI／ARB 類降血壓藥，出院後何時恢復，目前專家沒有共識。KDIGO 2024 年慢性腎臟病指引提醒，暫停的藥沒有恢復也可能有害，請主動和醫師討論利弊與何時恢復。
 
 ### 急性腎損傷與顯影劑檢查
 
 - 做顯影劑檢查前，請主動告訴醫療人員您有腎臟病、以前發生過急性腎損傷，或腎臟開過刀。
 - 依美國的共識聲明，必要而且沒有替代方法的顯影劑電腦斷層檢查，不應該只因為擔心腎臟而不做。
 - eGFR 低於 30 或正處於急性腎損傷、而且沒有在透析的人，該共識建議用生理食鹽水點滴預防；但有心衰竭等情況的人不一定適合。
-- 不同學會的建議不完全相同：KDIGO 2012 年指引的門檻是 eGFR 低於 45；英國 NICE 指引則建議以口服補充水分為主，風險特別高的住院病人才考慮點滴。請依您的醫師判斷。
+- 不同學會的建議不完全相同：KDIGO 2012 年指引建議風險較高的人打點滴，不要只靠口服補水；KDIGO 2024 年慢性腎臟病指引表示可依放射線醫學會的共識處理；英國 NICE 指引建議以口服補充水分為主，風險特別高的住院病人才考慮點滴。請依您的醫師判斷。
 - 檢查前後哪些藥要暫停（例如 NSAID、二甲雙胍類降血糖藥），由醫師決定。
 - 不需要只因為打了顯影劑就洗腎或更改洗腎時間。
 
 ### 急性腎損傷與水分、飲食、血壓、活動
 
 - **水分**：避免脫水對預防急性腎損傷很重要，但水分過多也有害。慢性腎臟病或心衰竭的人，既不耐缺水，也不耐水分過多，每天該喝多少水請依醫師指示。
-- **飲食**：出院後的飲食要個人化，請依您的腎功能和抽血結果，和醫師、營養師討論。指引不建議為了延後透析而刻意限制蛋白質，所以請不要自己過度限制飲食。
+- **飲食**：出院後的飲食要個人化，請依您的腎功能和抽血結果，和醫師、營養師討論，不要自己過度限制飲食。
 - **血壓**：請了解自己的血壓目標，並和醫師討論理想體重與水分狀況。
 - **活動**：恢復期可以做多少運動，本文件參考的文獻沒有明確建議，請問您的醫師。
 
-（本節依據：文獻 1、3、6、7、8、9、13、14、17、18、19、20、21）
+（本節依據：文獻 1、2、3、6、7、8、9、13、14、17、18、19、20、21）
 
 ## 急性腎損傷什麼時候要立刻就醫
 
@@ -179,9 +179,9 @@ KDIGO 指引把急性腎損傷的原因分成「誘發事件」和「本身容�
 - 感染、腹瀉或血壓偏低
 - 生病、體液不足時出現意識變差、嚴重嘔吐、血壓低、心跳很快或發燒；糖尿病病人驗到酮體
 
-水分、電解質或酸鹼失衡嚴重到危及生命時（例如嚴重高血鉀、嚴重酸中毒、肺水腫），可能需要緊急透析，所以不要拖延。
+嚴重高血鉀、嚴重酸中毒或肺水腫會危及生命，可能需要緊急透析，所以不要拖延。
 
-（本節依據：文獻 1、2、7、13）
+（本節依據：文獻 1、7、13）
 
 ## 急性腎損傷常見問題
 
@@ -204,8 +204,8 @@ KDIGO 指引把急性腎損傷的原因分成「誘發事件」和「本身容�
 
 ## 參考文獻
 
-1. Kellum JA, Lameire N; KDIGO AKI Guideline Work Group. Diagnosis, evaluation, and management of acute kidney injury: a KDIGO summary (Part 1). Crit Care. 2013;17(1):204. PMID: 23394211. DOI: 10.1186/cc11454
-2. Lameire N, Kellum JA; KDIGO AKI Guideline Work Group. Contrast-induced acute kidney injury and renal support for acute kidney injury: a KDIGO summary (Part 2). Crit Care. 2013;17(1):205. PMID: 23394215. DOI: 10.1186/cc11455
+1. Kidney Disease: Improving Global Outcomes (KDIGO) Acute Kidney Injury Work Group. KDIGO Clinical Practice Guideline for Acute Kidney Injury. Kidney Int Suppl (2011). 2012;2(1):1-138.（PubMed 依章節收錄、未列作者；建議條文總表 Summary of Recommendation Statements：2012;2(1):8-12. PMID: 25018916. DOI: 10.1038/kisup.2012.7）
+2. Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group. KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int. 2024;105(4S):S117-S314. PMID: 38490803. DOI: 10.1016/j.kint.2023.10.018
 3. Ostermann M, Bellomo R, Burdmann EA, Doi K, Endre ZH, Goldstein SL, et al. Controversies in acute kidney injury: conclusions from a Kidney Disease: Improving Global Outcomes (KDIGO) Conference. Kidney Int. 2020;98(2):294-309. PMID: 32709292. DOI: 10.1016/j.kint.2020.04.020
 4. Lameire NH, Levin A, Kellum JA, Cheung M, Jadoul M, Winkelmayer WC, et al. Harmonizing acute and chronic kidney disease definition and classification: report of a Kidney Disease: Improving Global Outcomes (KDIGO) Consensus Conference. Kidney Int. 2021;100(3):516-526. PMID: 34252450. DOI: 10.1016/j.kint.2021.06.028
 5. Chawla LS, Bellomo R, Bihorac A, Goldstein SL, Siew ED, Bagshaw SM, et al. Acute kidney disease and renal recovery: consensus report of the Acute Disease Quality Initiative (ADQI) 16 Workgroup. Nat Rev Nephrol. 2017;13(4):241-257. PMID: 28239173. DOI: 10.1038/nrneph.2017.2
@@ -228,4 +228,4 @@ KDIGO 指引把急性腎損傷的原因分成「誘發事件」和「本身容�
 22. Kellum JA, Romagnani P, Ashuntantang G, Ronco C, Zarbock A, Anders HJ. Acute kidney injury. Nat Rev Dis Primers. 2021;7(1):52. PMID: 34267223. DOI: 10.1038/s41572-021-00284-z
 23. Levey AS, James MT. Acute Kidney Injury. Ann Intern Med. 2017;167(9):ITC66-ITC80. PMID: 29114754. DOI: 10.7326/AITC201711070
 24. Gameiro J, Fonseca JA, Outerelo C, Lopes JA. Acute Kidney Injury: From Diagnosis to Prevention and Treatment Strategies. J Clin Med. 2020;9(6):1704. PMID: 32498340. DOI: 10.3390/jcm9061704
-25. Ronco C, Rizo-Topete L, Serrano-Soto M, Kashani K. Pro: Prevention of acute kidney injury: time for teamwork and new biomarkers. Nephrol Dial Transplant. 2017;32(3):408-413. PMID: 28375502. DOI: 10.1093/ndt/gfx016
+25. Ghazi L, Farhat K, Hoenig MP, Durant TJS, El-Khoury JM. Biomarkers vs Machines: The Race to Predict Acute Kidney Injury. Clin Chem. 2024;70(6):805-819. PMID: 38299927. DOI: 10.1093/clinchem/hvad217
