@@ -98,6 +98,12 @@ IMPROVEMENTS 類）皆為歷史設定文件，只在處理對應主題（TTS/Red
 - [x] P0 醫療安全 guardrails、Presenter mode、台語 TTS、WebGL/polling 修復（7 月前）
 
 ### 已知問題 / 待辦
+- [ ] **衛教知識庫重寫（PR #56，草稿）**：依最新指引寫了 18 份病人衛教文件（`knowledge/iNephro衛教_*.md`），
+  每份有證據對照表與獨立查核紀錄（`docs/knowledge-evidence/`）。**合併＝上線**：須先由醫師依
+  `docs/knowledge-evidence/醫師審閱清單.md` 決定各事項。計畫：`docs/claude/plans/2026-12-12-knowledge-content.md`
+- [ ] **39 個舊知識庫檔下架**：盤點與對應表見 `docs/knowledge-evidence/舊檔整併對照.md`。
+  條件：新文件上線並實測、醫師確認對應表、使用者當下明確同意；以 API 移除 attributes 為空的舊檔。
+  （舊檔含其他醫院單張與院內工作手冊，文字只在 session 暫存區，**不得**放進公開 repo）
 - [x] ~~部署待辦~~：`VECTOR_STORE_ID` 已設定，production 於 2026-12-11 驗證恢復
   （含紅旗攔截實測）
 - [x] ~~知識庫 repo 同步管線~~：已實作（`knowledge/` → production build 同步；混合模式：
