@@ -56,7 +56,7 @@
 | `src/components/` | NavRail（導覽＋手機標題列／分頁）, DoctorDock（唯一的 3D 醫師＋字幕＋控制）, AskBar, ChatArea, HomeStart, TopicsPage, TopicCards, LessonView（逐段講解頁）, NutritionPage, NutritionResult, EGFRCalculator, SettingsPanel, Icon, ErrorBoundary |
 | `src/hooks/` | useChat（對話+快取；`requestAnswer` 只取回答）, useSpeech（TTS+語音輸入；`speak(text,{onEnd})`）, useLesson（逐段講解狀態機）, useNutrition, useMediaQuery |
 | `src/utils/` | parseMessage, nutritionHelpers, egfrCalculator, fontSize（三段字級）, caption（字幕取句）, messageVariant |
-| `src/test/` | Vitest 測試（apiSecurity, egfrCalculator, nutrition, parseMessage, useChat, useLesson, useSpeech, uiHelpers）|
+| `src/test/` | Vitest 測試（apiSecurity, egfrCalculator, nutrition, parseMessage, useChat, useLesson, useSpeech, useNutrition, uiHelpers）|
 | `api/chat.js` | AI 端點（Responses API + file_search 知識庫 + Redis 快取 + 速率限制；失敗不降級，**大檔**）|
 | `api/_shared/security.js` | API 共用安全 helpers（P0 醫療安全 guardrails）|
 | `api/_shared/instructions.js` | AI 系統指示**正本**（醫療語意紅線：改動前必問使用者）|
@@ -84,10 +84,10 @@ IMPROVEMENTS 類）皆為歷史設定文件，只在處理對應主題（TTS/Red
   Vercel 後台。根目錄 ASSISTANT_* 等文件描述的是舊架構，已標過時。
 
 ## 目前狀態
-**最後更新**: 2026-12-11
+**最後更新**: 2026-12-12
 
 ### 近期已完成（詳細歷史見 git log 與 docs/claude/archive/）
-- [x] **UI 改版**（2026-12-11，分支 `claude/loving-feynman-mmsoch`，draft PR 待合併）：
+- [x] **UI 改版**（2026-12-12 已合併 PR #54 並部署）：
   導覽｜內容｜醫師三欄（手機醫師在上方）、精選主題改為頁內逐段講解（取代全螢幕
   presenter 彈窗）、飲食查詢與 eGFR 改內嵌頁、字級三段、對比合格的亮／暗 token。
   詳見 docs/claude/plans/2026-12-11-ui-redesign.md（含我代為決定的 N1–N20）。
@@ -106,4 +106,7 @@ IMPROVEMENTS 類）皆為歷史設定文件，只在處理對應主題（TTS/Red
 - [ ] 部分回答無 file_citation（confidence 顯示 medium 而非 high）— 觀察中，必要時改判準
 - [ ] **UI 改版待實測**：真實語音（桌機、手機 Google TTS、iOS）與真機 3D 效能需在 Vercel 預覽上確認
 - [ ] UI 改版待使用者決定：飲食查詢是否顯示 API 的 `detail` 說明、eGFR 未滿 18 歲的處理、是否加「自動朗讀／語速」設定
+- [ ] 飲食查詢在 Vercel 單次部署網址（`i-nephro-xxxx-…vercel.app`，需登入）會回 500：
+  `api/nutrition.js` 回頭向同網址抓 `nutrition-data.json` 時沒有登入身分。正式網址正常。
+  要修需改 `api/`（改成不回頭抓自己），待使用者同意
 - [ ] 3D 模型表情有限、前端串流、讚/踩回饋、URL 路由（舊待辦）
