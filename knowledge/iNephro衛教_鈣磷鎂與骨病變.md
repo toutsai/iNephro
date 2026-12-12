@@ -99,7 +99,7 @@
 
 指引建議：血磷持續偏高或一直上升時，把血磷往正常範圍降。方法有三種：
 
-1. **飲食**：限制磷的攝取，並注意磷的來源（見「日常生活須知」）。KDOQI 2020 營養指引則建議洗腎病人調整飲食的磷，讓血磷維持在正常範圍，兩者寫法不盡相同。
+1. **飲食**：限制磷的攝取，並注意磷的來源（見「日常生活須知」）。KDOQI 2020 營養指引也建議洗腎病人依血磷調整飲食中的磷。
 2. **磷結合劑（降磷藥）**：在腸道裡抓住食物中的磷，形成不被吸收的化合物，隨糞便排出。藥必須和食物同時在腸道才有效，所以通常隨餐（包含點心）服用。種類有含鈣的，和不含鈣的（如 sevelamer、含鑭、含鐵的磷結合劑）。指引建議成人要限制含鈣磷結合劑的用量，因為鈣攝取過多可能有害；也建議避免長期使用含鋁的磷結合劑，以免鋁中毒。有些磷結合劑可能造成便秘或噁心；含鐵的可能造成腹瀉或糞便變色，糞便變黑請告訴醫師。用哪一種、吃多少，由醫師決定。指引認為，降磷藥是用在血磷持續偏高或一直上升時，不是用來預防。已經在吃的人，不要因為血磷正常就自行停藥。
 3. **透析**：洗腎病人血磷持續偏高時，醫師可能調整透析，增加磷的清除。
 
@@ -165,16 +165,18 @@
 
 ## 鈣磷鎂異常與腎性骨病變（CKD-MBD）什麼時候要立刻就醫
 
-出現以下情況，請立刻就醫或掛急診：
+出現以下情況，請立刻就醫：
 
 - **麻木刺痛、肌肉抽筋或僵直痙攣、呼吸時喉嚨有喘鳴聲、全身抽搐、心跳不規則**：可能是嚴重低血鈣（低血鎂也可能有類似表現）。剛做完副甲狀腺切除手術、正在用擬鈣劑或 denosumab 的人要特別注意。
 - **持續噁心嘔吐、意識混亂、嗜睡或叫不醒**：可能是嚴重高血鈣。
 - **正在使用含鎂藥物或補充品，出現血壓變低、臉潮紅、噁心嘔吐、嗜睡、肌肉無力、說話含糊、心跳很慢、呼吸變弱**：可能是高血鎂。
 - **皮膚出現非常疼痛、壞死的傷口**：可能是「鈣化防禦症」，少見但會危及生命，多發生在洗腎病人。
 - **跌倒後劇烈疼痛、無法站立或行走**：可能是骨折。
-- **其他腎臟病的緊急狀況**：呼吸喘、胸痛、意識改變、尿量突然變少、嚴重水腫、持續嘔吐、抽血發現鉀離子大於 6.0 mEq/L、肌酸酐急遽上升。
+- **其他腎臟病的緊急狀況**：呼吸喘、胸痛、意識改變、尿量突然變少、嚴重水腫、持續嘔吐、肌酸酐急遽上升；抽血鉀離子 6.5 mEq/L 以上，或 6.0–6.4 而且身體不舒服，或醫師說腎功能突然變差（急性腎損傷）。
 
-（本節依據：文獻 1、13、14、15、16、17、23、25）
+例行抽血意外發現鉀離子 6.0–6.4、沒有不舒服：請當天聯絡醫師（洗腎的人聯絡透析室），依醫師安排在 24 小時內複驗，不要自己判斷不用處理。
+
+（本節依據：文獻 1、13、14、15、16、17、23、25、26）
 
 ## 鈣磷鎂異常與腎性骨病變（CKD-MBD）常見問題
 
@@ -235,3 +237,4 @@
 23. Bird ST, Smith ER, Gelperin K, Jung TH, Thompson A, Kambhampati R, et al. Severe Hypocalcemia With Denosumab Among Older Female Dialysis-Dependent Patients. JAMA. 2024 Feb 13;331(6):491-499. PMID: 38241060. doi: 10.1001/jama.2023.28239
 24. Verduzco HA, Shirazian S. CKD-Associated Pruritus: New Insights Into Diagnosis, Pathogenesis, and Management. Kidney Int Rep. 2020 Sep;5(9):1387-1402. PMID: 32954065. doi: 10.1016/j.ekir.2020.04.027
 25. Huish S, Moore S, Alfieri C, Bellasi A, Cejka D, de Borst MH, et al. Calciphylaxis diagnosis, management and future directions: a comprehensive update on behalf of the European Renal Association CKD-MBD Working Group. Clin Kidney J. 2025 Dec;18(12):sfaf338. PMID: 41367922. doi: 10.1093/ckj/sfaf338
+26. Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group. KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int. 2024 Apr;105(4S):S117-S314. PMID: 38490803. doi: 10.1016/j.kint.2023.10.018

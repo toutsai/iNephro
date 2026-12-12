@@ -185,11 +185,12 @@ KDIGO 2026 指出：在使用補血針或 HIF-PHI 之前，要先處理所有可
 - 呼吸喘。
 - 昏倒，或意識改變（叫不太醒、講話答非所問）。
 - 吐血、解血便，或解黑色柏油樣的大便，尤其是沒有在吃鐵劑的人，或同時覺得喘、胸痛、快要昏倒。這可能是腸胃道出血。
-- 突然出現臉部、手臂或說話的異常。這可能是中風，治療要搶時間。中風辨識量表 FAST 看的就是臉（Face）、手臂（Arm）、說話（Speech）和時間（Time）。
+- 突然出現臉部、手臂或說話的異常。這可能是中風，治療要搶時間。中風辨識量表 FAST 看的是臉（Face）、手臂（Arm）、說話（Speech）和時間（Time）。
 - 單邊的腿腫起來，或大腿、小腿有抽筋似的悶痛。這可能是深部靜脈血栓；血栓如果跑到肺部，會突然胸痛、喘或昏倒。
 - 打補血針期間，血壓突然明顯升高又合併嚴重頭痛，或發生抽搐。
 - 尿量突然明顯減少、嚴重水腫、持續嘔吐。
-- 抽血報告顯示鉀離子高於 6.0 mEq/L，或肌酸酐急遽上升。
+- 抽血報告鉀離子 6.5 mEq/L 以上；或 6.0 到 6.4，而且身體不舒服，或醫師說腎功能突然變差（急性腎損傷）。
+- 肌酸酐急遽上升。
 
 下面的情況，請儘快聯絡您的醫療團隊：
 
@@ -197,8 +198,9 @@ KDIGO 2026 指出：在使用補血針或 HIF-PHI 之前，要先處理所有可
 - 打鐵劑針的當中或之後，覺得喘、胸悶、頭暈、快要昏倒，或皮膚癢、起疹子，請馬上告訴醫護人員。
 - 吃 HIF-PHI 期間，視力出現變化。
 - 累和喘越來越嚴重。
+- 鉀離子 6.0 到 6.4、沒有不舒服、是例行抽血意外發現：請當天聯絡醫師（洗腎的人聯絡透析室），依醫師安排在 24 小時內複驗，不要自己判斷不用處理。
 
-（本節依據：文獻 1、6、7、12、13、14、16、18、19、20、21、22、23、24）
+（本節依據：文獻 1、6、7、12、13、14、16、18、19、20、21、22、23、24、25）
 
 ## 腎性貧血常見問題
 
@@ -254,3 +256,4 @@ KDIGO 2026 指出：在使用補血針或 HIF-PHI 之前，要先處理所有可
 22. Mendelson SJ, Prabhakaran S. Diagnosis and Management of Transient Ischemic Attack and Acute Ischemic Stroke: A Review. JAMA. 2021;325(11):1088-1098. PMID: 33724327. DOI: 10.1001/jama.2020.26867
 23. Zhelev Z, Walker G, Henschke N, Fridhandler J, Yip S. Prehospital stroke scales as screening tools for early identification of stroke and transient ischemic attack. Cochrane Database Syst Rev. 2019;4(4):CD011427. PMID: 30964558. DOI: 10.1002/14651858.CD011427.pub2
 24. Kamboj AK, Hoversten P, Leggett CL. Upper Gastrointestinal Bleeding: Etiologies and Management. Mayo Clin Proc. 2019;94(4):697-703. PMID: 30947833. DOI: 10.1016/j.mayocp.2019.01.022
+25. Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group. KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int. 2024;105(4S):S117-S314. PMID: 38490803. DOI: 10.1016/j.kint.2023.10.018

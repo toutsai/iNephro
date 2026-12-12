@@ -86,7 +86,7 @@
 
 **控制血壓**
 
-依 KDIGO 2021 血壓指引（KDIGO 2024 指引沿用），還沒洗腎、有高血壓的慢性腎臟病成人，在身體可以耐受的情況下，收縮壓目標是低於 120 mmHg（指在診間用標準方式量到的數值）。身體較衰弱、容易跌倒或骨折，或一站起來就頭暈的人，醫師會考慮放寬目標。
+還沒洗腎、有高血壓的慢性腎臟病成人，一般建議收縮壓（血壓上面的數字）低於 130 mmHg（美國 2025 年高血壓指引）。KDIGO 2021 血壓指引（KDIGO 2024 指引沿用）在診間標準化量測、身體能適應的情況下，建議更低的 120 以下；您適合哪個目標，請與醫師討論。身體較衰弱、容易跌倒或骨折，或一站起來就頭暈的人，醫師會考慮放寬目標。
 
 **RAS 阻斷劑（腎素—血管張力素系統阻斷劑）**
 
@@ -126,7 +126,7 @@
 - 感染：感染風險會增加，建議接種肺炎鏈球菌疫苗和流感疫苗。
 - 急性腎損傷：腎功能在短時間內變差。
 
-（本節依據：文獻 1、3、4、5、6、7、8、9、10、11、12、14、15、16、20、21、22）
+（本節依據：文獻 1、3、4、5、6、7、8、9、10、11、12、14、15、16、20、21、22、26、27）
 
 ## 蛋白尿的日常生活須知
 
@@ -165,10 +165,15 @@
 - 尿量突然明顯減少。
 - 嚴重水腫。
 - 持續嘔吐。
-- 抽血報告鉀離子高於 6.0 mEq/L，或肌酸酐急遽上升。
+- 抽血報告鉀離子 6.5 mEq/L 以上；或 6.0–6.4，而且身體不舒服，或醫師說腎功能突然變差（急性腎損傷）。
+- 抽血報告肌酸酐急遽上升。
 - 腿部突然腫痛（可能是深層靜脈血栓）。
 - 有腎病症候群，或正在使用類固醇、免疫抑制劑的人，出現發燒或其他感染症狀。
 - 懷孕中有蛋白尿，又出現血壓升高。
+
+**以下情況請當天聯絡醫師（洗腎的人聯絡透析室）：**
+
+- 抽血報告鉀離子 6.0–6.4 mEq/L、沒有不舒服、是例行抽血意外發現：請依醫師安排在 24 小時內複驗，不要自己判斷不用處理。
 
 **以下情況請盡快回診，不要等到下次預約：**
 
@@ -233,3 +238,5 @@ RAS 阻斷劑（ACEI 或 ARB）除了降血壓，還能減少尿蛋白，研究�
 23. McMahon EJ, Campbell KL, Bauer JD, Mudge DW, Kelly JT. Altered dietary salt intake for people with chronic kidney disease. Cochrane Database Syst Rev. 2021;6(6):CD010070. PMID: 34164803. DOI: 10.1002/14651858.CD010070.pub3
 24. Hahn D, Hodson EM, Fouque D. Low protein diets for non-diabetic adults with chronic kidney disease. Cochrane Database Syst Rev. 2020;10(10):CD001892. PMID: 33118160. DOI: 10.1002/14651858.CD001892.pub5
 25. Villanego F, Naranjo J, Vigara LA, Cazorla JM, Montero ME, García T, et al. Impact of physical exercise in patients with chronic kidney disease: Sistematic review and meta-analysis. Nefrologia (Engl Ed). 2020;40(3):237-252. PMID: 32305232. DOI: 10.1016/j.nefro.2020.01.002
+26. Jones DW, Ferdinand KC, Taler SJ, Johnson HM, Shimbo D, Abdalla M, et al. 2025 AHA/ACC/AANP/AAPA/ABC/ACCP/ACPM/AGS/AMA/ASPC/NMA/PCNA/SGIM Guideline for the Prevention, Detection, Evaluation and Management of High Blood Pressure in Adults: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. Hypertension. 2025;82(10):e212-e316. PMID: 40811516. DOI: 10.1161/HYP.0000000000000249
+27. Stambolliu E, Stathopoulou E, Bora M, Damianaki A. Hypertension in chronic kidney disease: where do international guidelines converge and diverge? Clin Hypertens. 2026;32:e32. PMID: 42422469. DOI: 10.5646/ch.2026.32.e32

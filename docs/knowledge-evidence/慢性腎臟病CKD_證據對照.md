@@ -3,7 +3,7 @@
 - 對應衛教文件：`knowledge/iNephro衛教_慢性腎臟病CKD.md`
 - 製作日期：2026-12-12（同日經獨立查核後改寫；查核紀錄見文末）
 - 用途：供醫師審閱與覆核者逐條查核。本表不會同步到知識庫。
-- 文獻編號與衛教文件文末「參考文獻」的編號相同（查核後重新編號，共 25 篇；新舊編號對照見「重要限制」第 5 點）。
+- 文獻編號與衛教文件文末「參考文獻」的編號相同（查核後重新編號，共 25 篇；新舊編號對照見「重要限制」第 5 點）。〔醫師決定套用 2026-12-12：刪除原文獻 25（KDOQI 2020 營養指引），新增文獻 25（AHA/ACC 2025 高血壓指引）、文獻 26（Stambolliu 2026，各國高血壓指引比較回顧），現共 26 篇；本表 2026-12-12 套用前的「文獻 25」都指 KDOQI 2020，詳見文末「醫師決定套用紀錄」〕。
 - 「取得程度」：**全文**＝讀到全文（PubMed Central 全文，或 kdigo.org 公開的指引 PDF 全文）；**摘要**＝只讀到 PubMed 摘要。
 - 「原文依據」一律是實際讀到的英文原句（摘句）。KDIGO 指引的條文以「Rec（Recommendation）／PP（Practice Point）＋編號」標示。
 
@@ -80,7 +80,7 @@
 | 編號 | 衛教文件中的敘述（摘句） | 出處 | 取得程度 | 原文依據 |
 |---|---|---|---|---|
 | E36 | 治療兩個目標：延緩腎功能惡化、降低心血管風險 | 文獻 6，摘要；文獻 1，PP 3.1.1（方向一致） | 摘要；全文 | "effective treatments that both slow progressive kidney function decline and reduce cardiovascular risk"／"Treat people with CKD with a comprehensive treatment strategy to reduce risks of progression of CKD and its associated complications" |
-| E37 | 有高血壓、還沒洗腎的成年病人，身體可承受時收縮壓目標低於 120 mmHg；指診間標準方法量到的數值（查核時更正） | 文獻 1，Rec 3.4.1（2B）；文獻 8，Rec 3.1.1、PP 3.1.1 | 全文；全文 | "We suggest that adults with high BP and CKD be treated with a target systolic blood pressure (SBP) of <120 mm Hg, when tolerated, using standardized office BP measurement (2B)."／"potentially hazardous to apply the recommended SBP target of <120 mm Hg to BP measurements obtained in a non-standardized manner" |
+| E37 | 有高血壓、還沒洗腎的成年病人，一般建議收縮壓低於 130 mmHg（美國 2025 年高血壓指引）；KDIGO 指引在診間標準化量測、身體能適應的情況下，建議更低的 120 以下；您適合哪個目標請與醫師討論（醫師決定 2026-12-12 改寫） | 「低於 130」：文獻 25（AHA/ACC 2025，經文獻 26 轉述；文獻 25 只讀到摘要，摘要沒有數值）；文獻 8（KDIGO 2021 血壓指引本文，對 ACC/AHA 目標的說明與不能耐受 120 時的退路）。「120 以下」：文獻 1，Rec 3.4.1（2B）；文獻 8，Rec 3.1.1、PP 3.1.1。醫師決定 2026-12-12：一般目標採「收縮壓低於 130」，KDIGO 的 120 改為次要補充 | 轉述（文獻 26 全文）；全文；全文；全文 | 文獻 26："The 2025 AHA/ACC guideline recommends a SBP goal of < 130 mmHg for adults with CKD"；文獻 8："the 2017 ACC/AHA guideline that offered a target of <130/<80 mm Hg for patients with CKD"；"If the patient cannot tolerate SBP <120 mm Hg despite a slow, gradual decrease in SBP over months, efforts should be made to maintain SBP <130 mm Hg"／文獻 1："We suggest that adults with high BP and CKD be treated with a target systolic blood pressure (SBP) of <120 mm Hg, when tolerated, using standardized office BP measurement (2B)." |
 | E38 | 體弱、容易跌倒或骨折、姿勢性低血壓者，降壓目標可以放寬（查核時更正） | 文獻 1，PP 3.4.1；文獻 8，PP 3.1.2 | 全文；全文 | "Consider less intensive BP-lowering therapy in people with frailty, high risk of falls and fractures, very limited life expectancy, or symptomatic postural hypotension." |
 | E39 | 台灣共識強調血壓目標個人化 | 文獻 22，摘要 | 摘要 | "individualized targets for blood pressure, glycemic control, and lipid management" |
 | E40 | 在家定期量血壓 | 文獻 8，Rec 1.2（2B）；文獻 3，Table 4 | 全文；全文 | "We suggest that out-of-office BP measurements with ambulatory BP monitoring (ABPM) or home BP monitoring (HBPM) be used to complement standardized office BP readings for the management of high BP (2B)."／"Home-based monitoring can be beneficial" |
@@ -120,9 +120,9 @@
 |---|---|---|---|---|
 | E69 | KDIGO 2024 建議每天鈉攝取低於 2 公克，約等於 5 公克食鹽（查核時更正對象：是所有 CKD 病人，不限糖尿病） | 文獻 1，Rec 3.3.2.1（2C）；文獻 9，Rec 3.1.2 | 全文；全文 | "We suggest that sodium intake be <2 g of sodium per day (or <90 mmol of sodium per day, or <5 g of sodium chloride per day) in people with CKD (2C)." |
 | E102 | 少數特殊的腎臟病不適合限鹽，請依醫師指示（查核時新增，同一條建議的例外） | 文獻 1，PP 3.3.2.1 | 全文 | "Dietary sodium restriction is usually not appropriate for patients with sodium-wasting nephropathy." |
-| E70 | 有惡化風險的人避免高蛋白飲食（每天每公斤體重超過 1.3 公克） | 文獻 1，PP 3.3.1.1 | 全文 | "Avoid high protein intake (>1.3 g/kg body weight/d) in adults with CKD at risk of progression." |
-| E71 | G3 到 G5 的成年病人，蛋白質維持在每天每公斤約 0.8 公克（查核時更正對象：不限糖尿病） | 文獻 1，Rec 3.3.1.1（2C）；文獻 9，Rec 3.1.1 | 全文；全文 | "We suggest maintaining a protein intake of 0.8 g/kg body weight/d in adults with CKD G3–G5 (2C)."／"We suggest maintaining a protein intake of 0.8 g protein/kg (weight)/d for those with diabetes and CKD not treated with dialysis (2C)." |
-| E72 | 要不要比 0.8 公克更低，不同指引建議不同；限制太嚴可能營養不良；由醫師和營養師決定，不要自己大幅減少 | 文獻 10，Protein Intake 段（比較 KDIGO 與 KDOQI 2020＝文獻 25）；文獻 5；文獻 1，PP 3.3.1.2、PP 3.3.2 | 全文；全文；全文 | "KDOQI updated its clinical practice guideline for nutrition in CKD, which now recommends a slightly lower goal of 0.6-0.8 g/kg/d, specifically in patients with CKD stage 3-5 and diabetes"／"The possible benefits of dietary protein restriction must be balanced with the concern of precipitating malnutrition and/or protein wasting syndrome."／"Use renal dietitians or accredited nutrition providers to educate people with CKD about dietary adaptations regarding sodium, phosphorus, potassium, and protein intake, tailored to their individual needs" |
+| E70 | 有惡化風險的人避免高蛋白飲食（每天每公斤體重超過 1.3 公克） | 文獻 1，PP 3.3.1.1（醫師決定 2026-12-12：KDIGO 與 KDOQI 不一致時以較新者為主，相近時以 KDIGO 為主） | 全文 | "Avoid high protein intake (>1.3 g/kg body weight/d) in adults with CKD at risk of progression." |
+| E71 | G3 到 G5 的成年病人，蛋白質維持在每天每公斤約 0.8 公克（查核時更正對象：不限糖尿病） | 文獻 1，Rec 3.3.1.1（2C）；文獻 9，Rec 3.1.1（醫師決定 2026-12-12：KDIGO 與 KDOQI 不一致時以較新者為主，相近時以 KDIGO 為主：KDIGO 2024 新於 KDOQI 2020，以 KDIGO 為主，KDOQI 2020 的較低數值不並列） | 全文；全文 | "We suggest maintaining a protein intake of 0.8 g/kg body weight/d in adults with CKD G3–G5 (2C)."／"We suggest maintaining a protein intake of 0.8 g protein/kg (weight)/d for those with diabetes and CKD not treated with dialysis (2C)." |
+| E72 | 有腎衰竭風險、願意也能配合的人，醫師可能在密切監督下考慮極低蛋白飲食（每公斤 0.3–0.4 公克），再補充必需胺基酸或酮酸類似物（合計最多 0.6 公克）；身體代謝不穩定時不適合低蛋白飲食；年紀大、體弱或肌肉流失的人可能需要多一點蛋白質和熱量；限制太嚴可能營養不良，由醫師和營養師決定，不要自己大幅減少（醫師決定 2026-12-12 改寫：刪除「要不要比 0.8 公克更低，不同指引建議不同」） | 文獻 1，PP 3.3.1.2、PP 3.3.1.3、PP 3.3.1.5、PP 3.3.2；文獻 5（醫師決定 2026-12-12：KDIGO 與 KDOQI 不一致時以較新者為主，相近時以 KDIGO 為主） | 全文；全文 | "In adults with CKD who are willing and able, and who are at risk of kidney failure, consider prescribing, under close supervision, a very low–protein diet (0.3–0.4 g/kg body weight/d) supplemented with essential amino acids or ketoacid analogs (up to 0.6 g/kg body weight/d)."；"Do not prescribe low- or very low–protein diets in metabolically unstable people with CKD."；"In older adults with underlying conditions such as frailty and sarcopenia, consider higher protein and calorie dietary targets."；"Use renal dietitians or accredited nutrition providers to educate people with CKD about dietary adaptations regarding sodium, phosphorus, potassium, and protein intake, tailored to their individual needs"／文獻 5："The possible benefits of dietary protein restriction must be balanced with the concern of precipitating malnutrition and/or protein wasting syndrome." |
 | E103 | 年紀大、體弱或肌肉流失的人，反而可能需要多一點蛋白質和熱量（查核時新增，同一組條文的安全但書） | 文獻 1，PP 3.3.1.5 | 全文 | "In older adults with underlying conditions such as frailty and sarcopenia, consider higher protein and calorie dietary targets." |
 | E73 | 飲食型態：多蔬菜、水果、高纖食物、豆類、堅果，以植物性蛋白質與不飽和脂肪為主，少加工肉品 | 文獻 9，PP 3.1.1；文獻 1，PP 3.3.1；文獻 7，摘要 | 全文；全文；摘要 | "Patients with diabetes and CKD should consume an individualized diet high in vegetables, fruits, whole grains, fiber, legumes, plant-based proteins, unsaturated fats, and nuts; and lower in processed meats, refined carbohydrates, and sweetened beverages."／"Advise people with CKD to adopt healthy and diverse diets with a higher consumption of plant-based foods compared to animal-based foods and a lower consumption of ultraprocessed foods."／"A plant-dominant, low-protein, and low-salt diet might help to mitigate glomerular hyperfiltration" |
 | E74 | 鉀和磷不是人人都要限制，要看抽血；有高血鉀的人，蔬果種類與份量先問醫師或營養師 | 文獻 1，PP 3.11.5.1、PP 3.11.5.2；文獻 5 | 全文；全文 | "Assessment and education through a renal dietitian or an accredited nutrition provider are advised."；"Provide advice to limit the intake of foods rich in bioavailable potassium (e.g., processed foods) for people with CKD G3–G5 who have a history of hyperkalemia"／"low-potassium diets for patients with hyperkalemia" |
@@ -144,7 +144,7 @@
 
 ### 七、什麼時候要立刻就醫
 
-系統指示（`api/_shared/instructions.js`）要求的 8 項全部列入：呼吸喘、胸痛、意識改變、尿量驟減、嚴重水腫、持續嘔吐、鉀離子 >6.0、肌酸酐急遽上升。查核時逐項比對，文件 8 項齊全、寫法與系統指示一致。
+系統指示（`api/_shared/instructions.js`）要求的 8 項全部列入：呼吸喘、胸痛、意識改變、尿量驟減、嚴重水腫、持續嘔吐、鉀離子 >6.0、肌酸酐急遽上升。查核時逐項比對，文件 8 項齊全、寫法與系統指示一致。〔2026-12-12 醫師決定：鉀離子一項改採 KDIGO 2024 Table 28（見 E94），與系統指示的 >6.0 不同，待使用者決定是否同步修改系統指示。〕
 
 | 編號 | 衛教文件中的敘述（摘句） | 出處 | 取得程度 | 原文依據 |
 |---|---|---|---|---|
@@ -154,7 +154,7 @@
 | E91 | 尿量突然明顯減少 | 文獻 5，Clinical Presentation、Referral | 全文 | "decreased urine output"；轉介適應症含 "acute kidney injury" |
 | E92 | 嚴重水腫 | 文獻 5；文獻 1，Table 41 | 全文；全文 | "peripheral edema"；"volume overload ... refractory to medical management"／"Inability to control volume status or blood pressure" |
 | E93 | 持續嘔吐、吃不下、喝不下 | 文獻 5，Clinical Presentation、Timing of KRT | 全文 | "nausea, vomiting"；"Signs of volume depletion may reflect poor oral intake, vomiting, diarrhea, or overdiuresis" |
-| E94 | 鉀離子高於 6.0 mEq/L（mmol/L）；高血鉀影響心臟跳動、可能致命，需要立刻處理 | 文獻 24，本文（Monitoring 段）與摘要；文獻 1，Table 28 | 全文；全文 | "The KDIGO potassium Controversies Conference recommended cardiac monitoring and 12-lead ECG for potassium concentrations >6.0 mmol/l."；"The toxic effects of hyperkalemia on the cardiac conduction system are potentially lethal."／Table 28："Moderate K+ 6.0–6.4 mmol/l：Assess and treat in hospital（Clinically unwell or AKI）／Repeat within 24 hours（Unexpected result）"；"Severe K+ ≥6.5 mmol/l：Take immediate action to assess and treat."（見「需要醫師決定」） |
+| E94 | 立刻就醫：鉀離子 6.5 mEq/L（mmol/L）以上；或 6.0–6.4，而且身體不舒服，或醫師說腎功能突然變差（急性腎損傷）；高血鉀影響心臟跳動、可能致命。當天聯絡醫師（洗腎的人聯絡透析室）：鉀離子 6.0–6.4、沒有不舒服、是例行抽血意外發現，依醫師安排在 24 小時內複驗，不要自己判斷不用處理 | 文獻 1，KDIGO 2024 CKD 指引 Table 28（3.11.3）（醫師決定 2026-12-12：採 KDIGO 2024 Table 28；與 `api/_shared/instructions.js` 的 >6.0 不同，待使用者決定是否同步修改系統指示）；「可能致命」：文獻 24，摘要 | 全文；全文 | Table 28："Moderate K+ 6.0–6.4 mmol/l"：Clinically unwell or AKI →"Assess and treat in hospital"；Unexpected result →"Repeat within 24 hours"；"Severe K+ ≥6.5 mmol/l"："Take immediate action to assess and treat. Assessment will include blood testing and electrocardiogram monitoring"／文獻 24："The toxic effects of hyperkalemia on the cardiac conduction system are potentially lethal." |
 | E95 | 肌酸酐短時間內急遽上升，可能是急性腎損傷 | 文獻 5，Referral；文獻 3，RAASi 段 | 全文；全文 | 轉介適應症："acute kidney injury, and rapid CKD progression"／"if the SCr increases by 30% or more from baseline, acute kidney injury (AKI) should be investigated" |
 | E96 | 為何緊急：水分毒素排不出去→肺積水、心包膜發炎、意識障礙、危險的高血鉀，有時需緊急透析 | 文獻 5，Timing of KRT；文獻 1，Table 41 | 全文；全文 | "Urgent indications include encephalopathy, pericarditis, and pleuritis due to severe uremia."；"electrolyte abnormalities (eg, hyperkalemia or metabolic acidosis), or volume overload (eg, pulmonary or lower extremity edema)"／"Symptoms or signs attributable to kidney failure (e.g., neurological signs and symptoms attributable to uremia, pericarditis ...)" |
 | E97 | 生病脫水（嚴重腹瀉、嘔吐、吃不下）時腎功能容易受傷，盡早聯絡醫療團隊 | 文獻 3，Prevention of AKI；文獻 5，Clinical Presentation | 全文；全文 | "acute dehydrating illness that could lead to hypotension, hypoglycemia, AKI, or diabetic ketoacidosis"／"poor oral intake, vomiting, diarrhea" |
@@ -274,11 +274,11 @@
 
 ### 4. 需要醫師決定的事項
 
-1. **血壓目標**：KDIGO 2021／2024 建議標準化診間量測下收縮壓 <120 mmHg（2B）；台灣共識摘要只寫「個人化目標」，全文未讀到；台灣臨床常用的目標可能不同。文件現在的寫法：寫出 KDIGO 的目標與適用條件、可放寬的情況，加上「台灣共識強調個人化」「請向您的醫師確認自己的血壓目標」。是否改寫成台灣常用目標，請醫師決定。
+1. **血壓目標**〔已由醫師決定 2026-12-12：一般目標寫「收縮壓低於 130」，KDIGO 的 120 改為次要補充，見 E37〕：KDIGO 2021／2024 建議標準化診間量測下收縮壓 <120 mmHg（2B）；台灣共識摘要只寫「個人化目標」，全文未讀到；台灣臨床常用的目標可能不同。文件現在的寫法：寫出 KDIGO 的目標與適用條件、可放寬的情況，加上「台灣共識強調個人化」「請向您的醫師確認自己的血壓目標」。是否改寫成台灣常用目標，請醫師決定。
 2. **轉介腎臟科的條件**：文件現在依 KDIGO 2024 Figure 48 條列（UACR 持續 >700 mg/g，或 ≥300 mg/g 合併血尿等），比舊版（UACR >300 mg/g 即轉介）晚；台灣 Early-CKD／Pre-ESRD 照護計畫另有自己的條件（依規格未寫）。Figure 48 的「5 年腎衰竭風險 >3%–5%」一項文件未寫。文件已加「要不要轉介由醫師判斷」。請醫師確認要採用哪一套條件。
-3. **蛋白質攝取量**：KDIGO 2024 建議 G3–G5 成人維持 0.8 g/kg/d（2C），KDOQI 2020 建議的量較低（本文未讀到）。文件現在的寫法：寫出 0.8 與「避免超過 1.3」，說明「不同指引建議不同」，並交由醫師和營養師決定。是否改寫成台灣常用的建議量，請醫師決定。
+3. **蛋白質攝取量**〔已由醫師決定 2026-12-12：以 KDIGO 2024 為主，不再並列 KDOQI，見 E71、E72〕：KDIGO 2024 建議 G3–G5 成人維持 0.8 g/kg/d（2C），KDOQI 2020 建議的量較低（本文未讀到）。文件現在的寫法：寫出 0.8 與「避免超過 1.3」，說明「不同指引建議不同」，並交由醫師和營養師決定。是否改寫成台灣常用的建議量，請醫師決定。
 4. **排糖藥與 ns-MRA 的數字門檻**：文件寫出 KDIGO 2024 的 eGFR 與 UACR 門檻（屬適應條件，不是劑量）。台灣的藥品仿單與給付條件可能不同（依規格未寫）。ns-MRA 的門檻，KDIGO 2024 寫 eGFR >25、UACR >30，KDIGO 2022 糖尿病指引寫 ≥25、≥30，文件寫「高於 25」「尿蛋白仍然偏高」。KDIGO CKD 指引的藥物重點更新版草稿審閱中，定稿後這一段要重新核對。若醫師認為門檻數字容易讓病人誤解，可刪去只留概念。
-5. **「鉀離子高於 6.0 請立刻就醫」**：這是系統指示既定的門檻。KDIGO 2024 Table 28 把 6.0–6.4 mmol/L 列為中度（身體不適或有急性腎損傷者到醫院評估治療；意外發現者 24 小時內複驗），≥6.5 才是「立即處置」。文件現在的寫法比 KDIGO 保守（一律立刻就醫），方向安全；請與「鉀離子異常」主題文件的寫法對齊。
+5. **「鉀離子高於 6.0 請立刻就醫」**〔已由醫師決定 2026-12-12：採 KDIGO 2024 Table 28，見 E94〕：這是系統指示既定的門檻。KDIGO 2024 Table 28 把 6.0–6.4 mmol/L 列為中度（身體不適或有急性腎損傷者到醫院評估治療；意外發現者 24 小時內複驗），≥6.5 才是「立即處置」。文件現在的寫法比 KDIGO 保守（一律立刻就醫），方向安全；請與「鉀離子異常」主題文件的寫法對齊。
 6. **顯影劑**：文件只寫含碘顯影劑與「檢查前告知醫師」，eGFR >30 風險很低的說法只有一篇台灣共識的摘要支持。含釓顯影劑（KDIGO 2024 PP 4.4.2.1）沒有寫。是否保留 eGFR >30 這個數字、是否補充含釓顯影劑，請醫師決定。
 7. **疫苗**：依據只有一篇綜論摘要，未讀到 KDIGO 或台灣官方的具體接種建議。文件現在的寫法：列出四種疫苗「大致有效」，並寫「該打哪些、何時打，請和醫師討論」。
 8. **移植與洗腎前的準備時機**：KDIGO 2024 PP 5.4.3 寫 GFR <15–20 或 2 年風險 >40% 時考慮規劃；JAMA 2019 綜論寫 eGFR <30 且風險高時及早轉介移植評估。兩者不同，文件現在不寫 eGFR 門檻，只寫「腎衰竭風險高的人，可以及早評估移植」。「活體移植效果最好」一句只有 JAMA 2019 綜論支持，是否保留請醫師決定。
@@ -313,3 +313,21 @@
 - 「多休息、避免過度勞累和情緒緊張」。
 - 「發燒或感染時要儘快就醫」（文件只在疫苗一段提到感染可能造成嚴重後果；生病脫水時要聯絡醫療團隊已有寫）。
 - 把高血壓、頻尿、多尿、排尿困難列為腎臟病症狀（文件已寫夜尿與尿量變少；其餘沒有讀到出處）。
+
+## 醫師決定套用紀錄（2026-12-12）
+
+依醫師對〈醫師審閱清單〉X1–X4 的決定（D1 血鉀就醫門檻、D2 收縮壓目標、D3 KDIGO 與 KDOQI 不一致時的規則）修改衛教文件；D4（生病日停藥、疫苗等）維持原寫法未動。
+
+| 位置 | 原寫法 | 新寫法 | 依據 |
+|---|---|---|---|
+| 治療節「1. 控制血壓」（E37）〔D2〕 | KDIGO 指引建議，有高血壓、還沒洗腎的成年病人，在身體可以承受的情況下，收縮壓目標是低於 120 mmHg（診間標準方法量測）；體弱等可放寬；台灣共識強調個人化；請向醫師確認 | 有高血壓、還沒洗腎的成年病人，一般建議收縮壓低於 130 mmHg（美國 2025 年高血壓指引）。KDIGO 指引在診間標準化量測、身體能適應的情況下，建議更低的 120 以下。體弱等可放寬；台灣共識也強調目標要個人化。您適合哪個目標請與醫師討論 | 醫師決定 2026-12-12（D2）；130：文獻 25（AHA/ACC 2025）經文獻 26 全文轉述："The 2025 AHA/ACC guideline recommends a SBP goal of < 130 mmHg for adults with CKD"；文獻 8（KDIGO 2021 本文）也記載 ACC/AHA 對 CKD 的 <130/<80 目標。120：文獻 1 Rec 3.4.1 |
+| 日常節「蛋白質不要過量」（E70–E72）〔D3〕 | ……約 0.8 公克；避免超過 1.3 公克。要不要比 0.8 公克更低，不同指引建議不同，限制太嚴格可能營養不良；年紀大……；請由醫師和營養師決定 | ……約 0.8 公克；避免超過 1.3 公克。有腎衰竭風險、願意也能配合的人，醫師可能在密切監督下考慮極低蛋白飲食（每公斤 0.3–0.4 公克）加必需胺基酸或酮酸類似物（合計最多 0.6 公克）；代謝不穩定時不適合低蛋白飲食；年紀大……；限制太嚴可能營養不良，由醫師和營養師決定 | 醫師決定 2026-12-12：KDIGO 與 KDOQI 不一致時以較新者為主，相近時以 KDIGO 為主；文獻 1 Rec 3.3.1.1、PP 3.3.1.1、3.3.1.2、3.3.1.3、3.3.1.5（KDIGO 2024 新於 KDOQI 2020，以 KDIGO 為主） |
+| 日常節「本節依據」 | 文獻 1、3、5、7、9、10、18、19、20、21、22、25 | 文獻 1、3、5、7、9、10、18、19、20、21、22 | 原文獻 25（KDOQI 2020）只用於 E72 的「不同指引建議不同」，該句刪除後不再引用，已自參考文獻移除 |
+| 治療節「本節依據」 | ……22、23 | ……22、23、25、26 | 新增文獻 25、26（D2） |
+| 立刻就醫節（E94）〔D1〕 | 抽血報告鉀離子高於 6.0 mEq/L（也寫作 mmol/L）。高血鉀會影響心臟跳動，可能致命，需要立刻處理 | 鉀離子 6.5 mEq/L（mmol/L）以上；或 6.0–6.4，而且身體不舒服，或醫師說腎功能突然變差（急性腎損傷）→立刻就醫。另加一段：6.0–6.4、沒有不舒服、例行抽血意外發現→當天聯絡醫師（洗腎的人聯絡透析室），依醫師安排在 24 小時內複驗，不要自己判斷不用處理 | 醫師決定 2026-12-12：採 KDIGO 2024 Table 28（文獻 1，3.11.3）。與 `api/_shared/instructions.js` 的 >6.0 不同，待使用者決定是否同步修改系統指示。本文件沒有對照表有出處的高血鉀症狀，所以「不舒服」不另加舉例 |
+| 參考文獻 | 25. KDOQI 2020 營養指引（PMID 32829751） | 刪除；新增 25. Jones DW 等，2025 AHA/ACC 高血壓指引，Hypertension 2025;82(10):e212-e316，PMID 40811516，DOI 10.1161/HYP.0000000000000249；26. Stambolliu E 等，Clin Hypertens 2026;32:e32，PMID 42422469，DOI 10.5646/ch.2026.32.e32 | 兩篇都以 get_article_metadata 核對書目。文獻 25 在 PubMed 標示有 3 則更正（PMID 41259465、41984986、42160500，未讀到內容）；PMC 無全文，只讀到摘要（摘要沒有數值），130 的目標經文獻 26（PMC13341566 全文）轉述，另有指引作者的案例文章（Cameron 等，PMID 41204807，PMC 全文）寫 "a goal of < 130/80 mmHg for most adults"（未列入參考文獻） |
+
+說明：
+- D2「低於 130」的出處屬轉述等級（指引本身全文未讀到）；文件正文只寫「一般建議」，沒有寫「多數學會建議」——讀到的各學會目標並不一致（ESC 2024 為 120–129、ESH 2023 先 <140/90、KDIGO <120，均出自文獻 26）。
+- 套用後正文漢字約 4,590 字（原 4,479），超過 4,500 但在 4,600 以內；增加主要來自 D3 的極低蛋白飲食條件與 D1 的「當天聯絡醫師」段。
+

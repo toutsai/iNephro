@@ -80,7 +80,7 @@ G1、G2 的 eGFR 並不低，要同時有蛋白尿等腎臟受損的證據，才
 慢性腎臟病的治療有兩個目標：延緩腎功能惡化，以及降低心臟血管疾病的風險。每個人適合的藥物不同，請和您的醫師討論，不要自己開始、停止或調整藥物。
 
 **1. 控制血壓**
-KDIGO 指引建議，有高血壓、還沒洗腎的成年病人，在身體可以承受的情況下，收縮壓（血壓上面的數字）目標是低於 120 mmHg；這指的是在診間用標準方法量到的數值。體弱、容易跌倒或骨折，或站起來會頭暈（姿勢性低血壓）的人，降壓目標可以放寬。台灣共識則強調血壓目標要個人化。請向您的醫師確認自己的血壓目標，並在家定期量血壓。
+有高血壓、還沒洗腎的成年病人，一般建議收縮壓（血壓上面的數字）低於 130 mmHg（美國 2025 年高血壓指引）。KDIGO 指引在診間標準化量測、身體能適應的情況下，建議更低的 120 以下。體弱、容易跌倒或骨折，或站起來會頭暈（姿勢性低血壓）的人，目標可以放寬；台灣共識也強調目標要個人化。您適合哪個目標請與醫師討論，並在家定期量血壓。
 
 **2. RAS 阻斷劑（一類能保護腎臟的降血壓藥，包括 ACEI 和 ARB 兩種）**
 尿蛋白偏高（A2、A3）的慢性腎臟病病人，尤其是合併糖尿病時，指引建議使用這類藥物。指引不建議 ACEI 和 ARB 兩種一起吃。剛開始吃或調整劑量後 2 到 4 週內，醫師會安排量血壓、抽血看肌酸酐和鉀離子。如果血鉀偏高，醫師通常會先找原因、調整飲食或加上降鉀的藥，不一定要停藥。
@@ -119,13 +119,13 @@ KDIGO 指引建議，有高血壓、還沒洗腎的成年病人，在身體可�
 
 台灣的慢性腎臟病共識與糖尿病腎臟病指引，也強調生活型態調整、保護心腎的藥物和適時轉介。
 
-（本節依據：文獻 1、2、3、4、5、6、8、9、11、12、13、14、15、16、17、22、23）
+（本節依據：文獻 1、2、3、4、5、6、8、9、11、12、13、14、15、16、17、22、23、25、26）
 
 ## 慢性腎臟病的日常生活須知
 
 **飲食**
 - 少鹽：KDIGO 2024 指引建議每天鈉攝取量低於 2 公克，大約等於 5 公克的食鹽。少數特殊的腎臟病不適合限鹽，請依醫師指示。
-- 蛋白質不要過量：KDIGO 2024 指引建議，G3 到 G5 的成年病人，蛋白質維持在每天每公斤體重約 0.8 公克；有惡化風險的人要避免高蛋白飲食（超過 1.3 公克）。要不要比 0.8 公克更低，不同指引建議不同，限制太嚴格可能營養不良；年紀大、體弱或肌肉流失的人，反而可能需要多一點蛋白質和熱量。請由醫師和營養師依您的狀況決定，不要自己大幅減少。
+- 蛋白質不要過量：KDIGO 2024 指引建議，G3 到 G5 的成年病人每天每公斤體重約 0.8 公克；有惡化風險的人避免超過 1.3 公克。有腎衰竭風險、願意也能配合的人，醫師可能在密切監督下考慮極低蛋白飲食（每公斤 0.3–0.4 公克），再補充必需胺基酸或酮酸類似物（合計最多 0.6 公克）；身體代謝不穩定時不適合低蛋白飲食。年紀大、體弱或肌肉流失的人，反而可能需要多一點蛋白質和熱量。限制太嚴可能營養不良，請由醫師和營養師決定，不要自己大幅減少。
 - 飲食型態：多吃蔬菜、水果、高纖食物、豆類和堅果，蛋白質多選植物性來源，油脂多選不飽和脂肪，少吃加工肉品。
 - 鉀和磷不是每個慢性腎臟病病人都要限制，要看抽血結果。有高血鉀的人，蔬果的種類和份量請先問醫師或營養師。
 
@@ -150,7 +150,7 @@ KDIGO 指引建議，有高血壓、還沒洗腎的成年病人，在身體可�
 **定期追蹤**
 依醫師安排回診、抽血驗尿，並在家量血壓、記錄體重。照護需要醫師、護理師、營養師、藥師等團隊合作，也需要您自己參與。
 
-（本節依據：文獻 1、3、5、7、9、10、18、19、20、21、22、25）
+（本節依據：文獻 1、3、5、7、9、10、18、19、20、21、22）
 
 ## 慢性腎臟病什麼時候要立刻就醫
 
@@ -162,8 +162,10 @@ KDIGO 指引建議，有高血壓、還沒洗腎的成年病人，在身體可�
 - 尿量突然明顯減少。
 - 嚴重水腫。
 - 持續嘔吐，吃不下、喝不下。
-- 抽血報告鉀離子高於 6.0 mEq/L（也寫作 mmol/L）。高血鉀會影響心臟跳動，可能致命，需要立刻處理。
+- 抽血報告鉀離子 6.5 mEq/L（也寫作 mmol/L）以上；或 6.0–6.4，而且身體不舒服，或醫師說腎功能突然變差（急性腎損傷）。高血鉀會影響心臟跳動，可能致命。
 - 肌酸酐在短時間內急遽上升，這可能是急性腎損傷。
+
+鉀離子 6.0–6.4、沒有不舒服、是例行抽血意外發現時，請當天聯絡醫師（洗腎的人聯絡透析室），依醫師安排在 24 小時內複驗，不要自己判斷不用處理。
 
 為什麼這些情況很緊急？腎功能嚴重下降時，水分和毒素排不出去，可能造成肺積水、心包膜發炎、意識障礙和危險的高血鉀，有時需要緊急透析。慢性腎臟病病人發生心臟病的風險也比較高，所以胸痛、喘都不能拖。
 
@@ -219,4 +221,5 @@ KDIGO 指引建議，有高血壓、還沒洗腎的成年病人，在身體可�
 22. Tsai YC, Wu PY, Lai TS, Sung CC, Chiu YW, Hwang SJ, et al. 2025 Taiwan consensus recommendations for primary care of chronic kidney disease. J Formos Med Assoc. 2025 Nov 24（線上先行發表，尚無卷期頁碼）. PMID: 41290499. DOI: 10.1016/j.jfma.2025.11.016
 23. Su SC, Chang TC, Chiu YW, Chu CH, Hsu YH, Kuo CS, et al. 2024 Taiwan clinical practice guideline for diabetic kidney disease - an executive summary. J Formos Med Assoc. 2026;125(12):1520-1533. PMID: 40841287. DOI: 10.1016/j.jfma.2025.08.020
 24. Lindner G, Burdmann EA, Clase CM, Hemmelgarn BR, Herzog CA, Małyszko J, et al. Acute hyperkalemia in the emergency department: a summary from a Kidney Disease: Improving Global Outcomes conference. Eur J Emerg Med. 2020;27(5):329-337. PMID: 32852924. DOI: 10.1097/MEJ.0000000000000691
-25. Ikizler TA, Burrowes JD, Byham-Gray LD, Campbell KL, Carrero JJ, Chan W, et al. KDOQI Clinical Practice Guideline for Nutrition in CKD: 2020 Update. Am J Kidney Dis. 2020;76(3 Suppl 1):S1-S107. PMID: 32829751. DOI: 10.1053/j.ajkd.2020.05.006
+25. Jones DW, Ferdinand KC, Taler SJ, Johnson HM, Shimbo D, Abdalla M, et al. 2025 AHA/ACC/AANP/AAPA/ABC/ACCP/ACPM/AGS/AMA/ASPC/NMA/PCNA/SGIM Guideline for the Prevention, Detection, Evaluation and Management of High Blood Pressure in Adults: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. Hypertension. 2025;82(10):e212-e316. PMID: 40811516. DOI: 10.1161/HYP.0000000000000249
+26. Stambolliu E, Stathopoulou E, Bora M, Damianaki A. Hypertension in chronic kidney disease: where do international guidelines converge and diverge? Clin Hypertens. 2026;32:e32. PMID: 42422469. DOI: 10.5646/ch.2026.32.e32

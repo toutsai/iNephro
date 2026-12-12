@@ -132,7 +132,7 @@
 出現下面任何一種情況，請立刻聯絡透析室或掛急診，不要等到下一次洗腎：
 
 - **廔管或人工血管的震顫摸不到了，或明顯變弱。** 這可能是阻塞，越早處理越有機會救回。
-- **出血不止**：針孔或通路出血，直接加壓 5 到 10 分鐘還是止不住。如果是大量出血，請立刻直接壓住出血的地方，並請旁人打 119。
+- **出血不止**：針孔或通路出血，直接加壓 5 到 10 分鐘還是止不住。如果是大量出血，請立刻直接壓住出血處，並請旁人打 119。
 - **感染徵兆**：通路或導管出口紅、腫、痛、流膿，或發燒。
 - **鼓起處的皮膚出問題**：動脈瘤上的皮膚變薄、變黑、破皮、有潰瘍或結痂，或短時間內明顯變大。
 - **手指缺血**：有廔管那隻手的手指冰冷、蒼白、麻木或疼痛，特別是休息時也痛，或手指出現潰瘍。
@@ -140,9 +140,9 @@
 
 下面的情況請盡快告訴透析室：有廔管的手臂明顯腫脹，或臉部浮腫；鼓起的地方慢慢變大；洗腎後針孔流血一次比一次久。
 
-另外，不論血管通路有沒有問題，腎臟病人只要出現下列情況，都要立刻就醫：呼吸喘、胸痛、意識改變、尿量驟減、嚴重水腫、持續嘔吐、抽血鉀離子高於 6.0 mEq/L（也寫作 mmol/L）、肌酸酐急遽上升。
+另外，不論通路有沒有問題，腎臟病人出現下列情況都要立刻就醫：呼吸喘、胸痛、意識改變、尿量驟減、嚴重水腫、持續嘔吐、肌酸酐急遽上升；抽血鉀離子 6.5 mEq/L（mmol/L）以上，或 6.0–6.4 而且身體不舒服，或醫師說腎功能突然變差（急性腎損傷）。例行抽血意外發現鉀離子 6.0–6.4、沒有不舒服：請當天聯絡透析室（還沒洗腎的人聯絡醫師），依醫師安排在 24 小時內複驗，不要自己判斷不用處理。
 
-（本節依據：文獻 2、3、4、12、18）
+（本節依據：文獻 2、3、4、12、18、23）
 
 ## 透析血管通路與廔管常見問題
 
@@ -187,3 +187,4 @@
 20. Collins J, Molnar AO, Hae R, Kosa D, Moist L, Zimmerman D, et al. Patient and Health Care Provider Perspectives on Showering for Patients With Hemodialysis Central Venous Catheters: A Survey Study. Am J Kidney Dis. 2025;85(5):545-554.e1. PMID: 39800306. DOI: 10.1053/j.ajkd.2024.11.006.
 21. Fisher M, Golestaneh L, Allon M, Abreo K, Mokrzycki MH. Prevention of Bloodstream Infections in Patients Undergoing Hemodialysis. Clin J Am Soc Nephrol. 2020;15(1):132-151. PMID: 31806658. DOI: 10.2215/CJN.06820619.（勘誤：Clin J Am Soc Nephrol. 2022;17(4):568-569. PMID: 35246461）
 22. Fonseca AV, Toledo Barros MG, Baptista-Silva JC, Amorim JE, Vasconcelos V. Interventions for thrombosed haemodialysis arteriovenous fistulas and grafts. Cochrane Database Syst Rev. 2024;2(2):CD013293. PMID: 38353936. DOI: 10.1002/14651858.CD013293.pub2.
+23. Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group. KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int. 2024;105(4S):S117-S314. PMID: 38490803. DOI: 10.1016/j.kint.2023.10.018.
