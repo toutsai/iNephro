@@ -108,7 +108,7 @@ const IDLE_MICRO_GESTURES = [
 ];
 
 // ========== DoctorModel 主元件 ==========
-function DoctorModel({ isSpeaking, presenterMode = false }) {
+function DoctorModel({ isSpeaking }) {
   const { scene } = useGLTF("/doctor.glb");
   const ref = useRef();
 
@@ -167,7 +167,7 @@ function DoctorModel({ isSpeaking, presenterMode = false }) {
     }
   }, [scene]);
 
-  const BASE_Y = presenterMode ? -5.65 : -5.3;
+  const BASE_Y = -5.3;
 
   useFrame((state) => {
     const t = state.clock.elapsedTime;
@@ -208,7 +208,7 @@ function DoctorModel({ isSpeaking, presenterMode = false }) {
       }
 
       applySpeakingMouth(t);
-      applySpeakingHead(t, state, bones, anim, presenterMode);
+      applySpeakingHead(t, state, bones, anim);
       applySpeakingTorso(t, bones, anim);
       updateSpeakingGesture(dt * 2, anim); // 乘以 2 補償跳幀
       applyGestureBones(anim, bones, true);
@@ -222,7 +222,7 @@ function DoctorModel({ isSpeaking, presenterMode = false }) {
       }
 
       applyIdleMouth();
-      applyIdleHead(state, bones, anim, presenterMode);
+      applyIdleHead(state, bones, anim);
       applyIdleTorso(t, bones, anim);
       updateIdleGesture(dt * 2, anim);
       applyGestureBones(anim, bones, false);
@@ -287,16 +287,16 @@ function DoctorModel({ isSpeaking, presenterMode = false }) {
   }
 
   // ========== 說話頭部 ==========
-  function applySpeakingHead(t, state, bones, anim, presenterMode) {
+  function applySpeakingHead(t, state, bones, anim) {
     if (!bones.Head) return;
 
-    const intensity = presenterMode ? 1.45 : 1;
+    const intensity = 1;
     const nodX = (smoothSin(t, 0.4, 0) * 0.035 + smoothSin(t, 1.2, 1) * 0.015) * intensity;
     const turnY = (smoothSin(t, 0.3, 2) * 0.07 + smoothSin(t, 0.8, 0.5) * 0.025) * intensity;
     const tiltZ = smoothSin(t, 0.25, 1.5) * 0.025 * intensity;
 
-    const pointerX = (state.pointer?.x || 0) * (presenterMode ? 0.12 : 0.06);
-    const pointerY = (state.pointer?.y || 0) * (presenterMode ? 0.055 : 0.03);
+    const pointerX = (state.pointer?.x || 0) * 0.06;
+    const pointerY = (state.pointer?.y || 0) * 0.03;
 
     bones.Head.rotation.y = lerp(bones.Head.rotation.y, turnY + pointerX, 0.04);
     bones.Head.rotation.x = lerp(bones.Head.rotation.x, anim.headRestX + nodX - pointerY, 0.04);
@@ -419,18 +419,17 @@ function DoctorModel({ isSpeaking, presenterMode = false }) {
   }
 
   // ========== Idle 頭部 ==========
-  function applyIdleHead(state, bones, anim, presenterMode) {
+  function applyIdleHead(state, bones, anim) {
     if (!bones.Head) return;
     const px = state.pointer?.x || 0;
     const py = state.pointer?.y || 0;
 
-    const gaze = presenterMode ? 1.55 : 1;
-    const targetY = px * 0.2 * gaze + (presenterMode ? smoothSin(state.clock.elapsedTime, 0.18, 1) * 0.035 : 0);
-    const targetX = anim.headRestX - py * 0.1 * gaze + (presenterMode ? smoothSin(state.clock.elapsedTime, 0.32, 0) * 0.018 : 0);
-    const targetZ = presenterMode ? smoothSin(state.clock.elapsedTime, 0.22, 2) * 0.018 : 0;
+    const targetY = px * 0.2;
+    const targetX = anim.headRestX - py * 0.1;
+    const targetZ = 0;
 
-    bones.Head.rotation.y = lerp(bones.Head.rotation.y, targetY, presenterMode ? 0.04 : 0.03);
-    bones.Head.rotation.x = lerp(bones.Head.rotation.x, targetX, presenterMode ? 0.04 : 0.03);
+    bones.Head.rotation.y = lerp(bones.Head.rotation.y, targetY, 0.03);
+    bones.Head.rotation.x = lerp(bones.Head.rotation.x, targetX, 0.03);
     bones.Head.rotation.z = lerp(bones.Head.rotation.z, targetZ, 0.03);
 
     if (bones.Neck) {
@@ -446,21 +445,8 @@ function DoctorModel({ isSpeaking, presenterMode = false }) {
   }
 
   return (
-    <primitive ref={ref} object={scene} scale={presenterMode ? 3.45 : 3.2} position={[0, BASE_Y, 0]} />
+    <primitive ref={ref} object={scene} scale={3.2} position={[0, BASE_Y, 0]} />
   );
-}
-
-// ========== 關鍵字提取 ==========
-function extractKeywords(text) {
-  if (!text) return [];
-  const boldRegex = /\*\*(.*?)\*\*/g;
-  const keywords = [];
-  let match;
-  while ((match = boldRegex.exec(text)) !== null) {
-    const keyword = match[1].trim();
-    if (keyword && keyword.length > 1 && keyword.length < 20) keywords.push(keyword);
-  }
-  return keywords.slice(0, 3);
 }
 
 // ========== WebGL Context Lost 恢復元件 ==========
@@ -480,8 +466,22 @@ function ContextLostHandler({ onContextLost }) {
 }
 
 // ========== 主匯出元件 ==========
-export default function Doctor3D({ isSpeaking, onStopSpeaking, isMobile = false, currentText = '', presenterMode = false }) {
-  const keywords = extractKeywords(currentText);
+// 桌機（右欄卡片）與手機（頂部橫條）共用同一個 Canvas：
+// R3F 的 camera prop 只在建立時套用，版面切換時在這裡手動更新鏡頭，不重建 WebGL context。
+function CameraRig({ settings }) {
+  const { camera } = useThree();
+  const [x, y, z] = settings.position;
+  const { fov } = settings;
+  useEffect(() => {
+    camera.position.set(x, y, z);
+    camera.fov = fov;
+    camera.updateProjectionMatrix();
+  }, [camera, x, y, z, fov]);
+  return null;
+}
+
+// 全站只掛一個實例（由 DoctorDock 渲染）。字幕與控制鈕在 DoctorDock，這裡只負責 3D 畫面。
+export default function Doctor3D({ isSpeaking, onStopSpeaking, isMobile = false }) {
   const [contextKey, setContextKey] = useState(0);
 
   const handleContextLost = useCallback(() => {
@@ -491,9 +491,7 @@ export default function Doctor3D({ isSpeaking, onStopSpeaking, isMobile = false,
 
   const cameraSettings = isMobile
     ? { position: [0, 0.8, 3.5], fov: 26 }
-    : presenterMode
-      ? { position: [0, 1.55, 6.2], fov: 24 }
-      : { position: [0, 0.5, 6.5], fov: 25 };
+    : { position: [0, 0.5, 6.5], fov: 25 };
 
   return (
     <div
@@ -504,6 +502,8 @@ export default function Doctor3D({ isSpeaking, onStopSpeaking, isMobile = false,
         position: 'relative'
       }}
       title={isSpeaking ? '點擊停止說話' : ''}
+      role="img"
+      aria-label={isSpeaking ? '3D 醫師正在講解' : '3D 醫師待命中'}
     >
       <Canvas
         key={contextKey}
@@ -518,50 +518,23 @@ export default function Doctor3D({ isSpeaking, onStopSpeaking, isMobile = false,
         performance={{ min: 0.5 }}
       >
         <ContextLostHandler onContextLost={handleContextLost} />
+        <CameraRig settings={cameraSettings} />
         <ambientLight intensity={2} />
         <Environment preset="city" />
-        <DoctorModel isSpeaking={isSpeaking} presenterMode={presenterMode} />
+        <DoctorModel isSpeaking={isSpeaking} />
         {!isMobile && (
           <ContactShadows opacity={0.4} scale={10} blur={2.5} far={4} position={[0, -5.4, 0]} />
         )}
         <OrbitControls
           enableZoom={false}
           enablePan={false}
+          enableRotate={!isMobile}
           minPolarAngle={isMobile ? Math.PI / 2.5 : Math.PI / 2.2}
           maxPolarAngle={isMobile ? Math.PI / 2 : Math.PI / 1.8}
           minAzimuthAngle={-Math.PI / 6}
           maxAzimuthAngle={Math.PI / 6}
         />
       </Canvas>
-
-      {isSpeaking && keywords.length > 0 && !isMobile && (
-        <div style={{
-          position: 'absolute', bottom: '20px', left: '50%',
-          transform: 'translateX(-50%)', display: 'flex',
-          flexDirection: 'column', gap: '8px', alignItems: 'center',
-          pointerEvents: 'none', zIndex: 10
-        }}>
-          {keywords.map((keyword, index) => (
-            <div key={index} style={{
-              background: 'rgba(96, 165, 250, 0.9)', color: 'white',
-              padding: '8px 20px', borderRadius: '20px', fontSize: '14px',
-              fontWeight: '600', backdropFilter: 'blur(10px)',
-              boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-              animation: `slideIn 0.3s ease-out ${index * 0.1}s both`,
-              whiteSpace: 'nowrap'
-            }}>
-              {keyword}
-            </div>
-          ))}
-        </div>
-      )}
-
-      <style>{`
-        @keyframes slideIn {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-      `}</style>
     </div>
   );
 }

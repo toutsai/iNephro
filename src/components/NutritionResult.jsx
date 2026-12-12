@@ -6,7 +6,7 @@ function NutritionResult({ nutritionResults }) {
   if (nutritionResults.error) {
     return (
       <div className="nutrition-results">
-        <div className="nutrition-error">❌ {nutritionResults.error}</div>
+        <div className="nutrition-error">{nutritionResults.error}</div>
       </div>
     );
   }
@@ -14,7 +14,7 @@ function NutritionResult({ nutritionResults }) {
   if (nutritionResults.count === 0) {
     return (
       <div className="nutrition-results">
-        <div className="nutrition-empty">😢 找不到「{nutritionResults.query}」<br/>請嘗試其他關鍵字</div>
+        <div className="nutrition-empty">找不到「{nutritionResults.query}」<br/>請嘗試其他關鍵字</div>
       </div>
     );
   }
@@ -54,8 +54,8 @@ function NutritionResult({ nutritionResults }) {
             {food.warnings && food.warnings.length > 0 && (
               <div className="nutrition-warnings">
                 {food.warnings.map((warning, wIdx) => (
-                  <div key={wIdx} className={`warning ${warning.level}`}>
-                    {warning.icon} {warning.message}
+                  <div key={wIdx} className={`warning warning--${warning.level}`}>
+                    {warning.message}
                   </div>
                 ))}
               </div>
@@ -63,7 +63,7 @@ function NutritionResult({ nutritionResults }) {
           </div>
         ))}
         <div className="nutrition-note">
-          💡 數值為每 100g 可食部分 (源自食品營養成分資料庫)
+          數值為每 100g 可食部分 (源自食品營養成分資料庫)
         </div>
       </div>
     </div>
